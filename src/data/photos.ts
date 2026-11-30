@@ -46,8 +46,11 @@ export const photos = {
   } as Record<string, PhotoRef>,
   home: {
     hero: { src: u("1775153014232-c97cbddb59cd") + "?rect=350,790,4205,3765", alt: "Mulher trabalha no notebook sentada numa cadeira de acampamento, num mirante com vista para montanhas verdes", credit: "Erik Fabian", page: "https://unsplash.com/photos/woman-working-on-laptop-on-a-scenic-mountain-overlook-LGsUXVkt_Us" },
-    planning: { src: u("1499591934245-40b55745b905"), alt: "Pessoa anotando num caderno sobre um mapa", credit: "Glenn Carstens-Peters", page: "https://unsplash.com/photos/ZWD3Dx6aUJg" },
-    travel: { src: u("1504150558240-0b4fd8946624"), alt: "Silhueta de viajante com mala diante da janela do aeroporto", credit: "yousef alfuhigi", page: "https://unsplash.com/photos/silhouette-of-man-holding-luggage-inside-airport-bMIlyKZHKMY" },
+    planning: { src: u("1488646953014-85cb44e25828"), alt: "Mapa aberto com caderno de anotações, câmera fotográfica e mochila laranja vistos de cima", credit: "Annie Spratt", page: "https://unsplash.com/photos/flat-lay-photography-of-camera-book-and-bag-qyAka7W5uMY" },
+    work: { src: u("1777913308049-a2c79af7380a"), alt: "Notebook e celular sobre uma mesa de madeira numa varanda com vista para montanhas", credit: "Marc Wieland", page: "https://unsplash.com/photos/laptop-and-phone-on-a-wooden-table-with-mountain-view-KmlLo59qBJ4" },
+    housing: { src: u("1505819244306-ef53954f9648"), alt: "Sobrados coloridos com sacadas numa rua inclinada de Lisboa", credit: "Hugo Sousa", page: "https://unsplash.com/photos/colorful-residential-buildings-in-lisbon-m7_lccaGaYA" },
+    community: { src: u("1621112904887-419379ce6824"), alt: "Grupo reunido num jantar ao ar livre, sob varais de luzes, sentado em mantas", credit: "Considerate Agency", page: "https://unsplash.com/photos/outdoor-dinner-party-with-oud-UrzN-8K1PCE" },
+    travel: { src: u("1647531207181-5dd20188ec02"), alt: "Pessoa sentada à janela de um trem, olhando montanhas e um lago", credit: "Andrew Spencer", page: "https://unsplash.com/photos/a-woman-sitting-on-a-train-looking-out-the-window-5ersCxJuXI4" },
   } satisfies Record<string, PhotoRef>,
   // Chaves = id do perfil fictício em src/data/users.ts
   avatars: {

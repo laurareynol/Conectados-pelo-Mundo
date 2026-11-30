@@ -57,15 +57,15 @@ export default function HomePage() {
   ];
   const pillars = [
     { href: "/planejador", photo: photos.home.planning, ...h.pillars.planning },
-    { href: "/trabalho", photo: photos.housing.coworking, ...h.pillars.work },
+    { href: "/trabalho", photo: photos.home.work, ...h.pillars.work },
     {
       href: "/moradia",
-      photo: photos.destinations.florianopolis,
+      photo: photos.home.housing,
       ...h.pillars.housing,
     },
     {
       href: "/comunidade",
-      photo: photos.housing.community,
+      photo: photos.home.community,
       ...h.pillars.community,
     },
   ];
