@@ -89,7 +89,7 @@ function CommunityInner() {
             );
           })}
         </Reveal>
-        <p className="mt-4 text-xs text-muted">{c.gifCredit}</p>
+        <p className="mt-4 text-xs text-muted">{c.gifCredit} GIPHY · Tenor</p>
       </section>
 
       <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_280px]">

@@ -67,7 +67,7 @@ export function TopicDetail({ slug }: { slug: string }) {
           </div>
         </motion.div>
         <p className="mt-2 text-xs text-muted">
-          {c.gifCredit}: <a href={topic.cover.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fg">{topic.cover.alt}</a>
+          {c.gifCredit} {topic.cover.source === "tenor" ? "Tenor" : "GIPHY"}: <a href={topic.cover.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fg">{topic.cover.alt}</a>
         </p>
       </section>
 

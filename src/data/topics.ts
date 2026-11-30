@@ -2,15 +2,15 @@ import type { Localized, PostCategory } from "./types";
 
 /**
  * Tópicos da Comunidade. Cada um corresponde a uma categoria de publicação e tem
- * página própria em /comunidade/[slug]. As capas são GIFs do GIPHY, carregados do
- * CDN deles (media.giphy.com); para quem desativa animações, usamos o quadro parado.
+ * página própria em /comunidade/[slug]. As capas são GIFs do GIPHY ou do Tenor, carregados
+ * do CDN de cada um; para quem desativa animações, usamos o quadro parado.
  */
 export interface Topic {
   slug: string;
   category: PostCategory;
   description: Localized;
   rules: Localized[];
-  cover: { id: string; alt: string; page: string; position?: string };
+  cover: { id: string; alt: string; page: string; position?: string; source?: "giphy" | "tenor"; slug?: string };
 }
 
 export const giphy = {
@@ -20,6 +20,16 @@ export const giphy = {
   small: (id: string) => `https://media.giphy.com/media/${id}/200w.webp`,
   /** Quadro parado, para prefers-reduced-motion. */
   still: (id: string) => `https://media.giphy.com/media/${id}/giphy_s.gif`,
+};
+
+/** Tenor: o id é o prefixo do arquivo e o sufixo escolhe o formato. */
+export const tenor = {
+  /** GIF 320 px (capa grande). */
+  full: (id: string, slug: string) => `https://media.tenor.com/${id}AAAAC/${slug}.gif`,
+  /** WebP leve, 200 px (miniaturas). */
+  small: (id: string, slug: string) => `https://media.tenor.com/${id}AAAA1/${slug}.webp`,
+  /** Quadro parado, para prefers-reduced-motion. */
+  still: (id: string, slug: string) => `https://media.tenor.com/${id}AAAAe/${slug}.png`,
 };
 
 export const topics: Topic[] = [
@@ -91,7 +101,7 @@ export const topics: Topic[] = [
       { pt: "Regras mudam por nacionalidade. Diga qual passaporte você usa.", en: "Rules depend on nationality. Say which passport you hold.", es: "Las reglas cambian según la nacionalidad. Di qué pasaporte usas." },
       { pt: "Cite a fonte oficial sempre que puder.", en: "Cite the official source whenever you can.", es: "Cita la fuente oficial siempre que puedas." },
     ],
-    cover: { id: "ibeDch0qflnPhb7CXm", alt: "Mãos usando um carimbo numa folha de papel", page: "https://giphy.com/gifs/ibeDch0qflnPhb7CXm" },
+    cover: { source: "tenor", id: "415n58OZ9CY", slug: "cat-reads-reading", position: "center 35%", alt: "Gato preto e branco lendo com atenção um documento na tela do computador", page: "https://tenor.com/view/cat-reads-reading-cat-reading-cat-cats-gif-17859557" },
   },
   {
     slug: "dinheiro",
@@ -105,7 +115,7 @@ export const topics: Topic[] = [
       { pt: "Nada de indicação de investimento ou link de afiliado.", en: "No investment tips or affiliate links.", es: "Nada de recomendaciones de inversión ni enlaces de afiliado." },
       { pt: "Valores com moeda e mês de referência.", en: "Amounts with currency and reference month.", es: "Valores con moneda y mes de referencia." },
     ],
-    cover: { id: "iMIisEdTOUDR4xWVLp", alt: "Dois cofrinhos de porquinho numa gangorra com uma moeda", page: "https://giphy.com/gifs/iMIisEdTOUDR4xWVLp" },
+    cover: { source: "tenor", id: "_JwaWXyidxU", slug: "cat-take-money", position: "center 45%", alt: "Pata de gato puxando notas de dinheiro para debaixo do sofá", page: "https://tenor.com/view/cat-take-money-gif-18202452765570135829" },
   },
   {
     slug: "seguranca",
