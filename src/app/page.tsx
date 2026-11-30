@@ -426,13 +426,13 @@ function HeroVisual() {
           src={unsplash(photos.home.hero.src, 1400)}
           alt={photos.home.hero.alt}
           priority
-          position="32% center"
+          position="40% center"
           className="aspect-[4/5] w-full rounded-2xl sm:aspect-[5/4] lg:aspect-[4/5]"
           sizes="(min-width: 1024px) 45vw, 100vw"
         />
 
         <motion.div
-          className="absolute -bottom-8 left-4 right-4 rounded-xl border border-border bg-surface p-5 shadow-lift sm:left-auto sm:right-6 sm:w-80"
+          className="relative mx-4 -mt-16 rounded-xl border border-border bg-surface p-5 shadow-lift sm:absolute sm:-bottom-8 sm:left-auto sm:right-6 sm:mx-0 sm:mt-0 sm:w-80"
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
@@ -473,7 +473,7 @@ function HeroVisual() {
           </Link>
         </motion.div>
       </div>
-      <figcaption className="mt-12 text-xs text-muted sm:text-right">
+      <figcaption className="mt-4 sm:mt-12 text-xs text-muted sm:text-right">
         {h.previewCaption}
       </figcaption>
     </motion.figure>

@@ -7,7 +7,8 @@
 export interface PhotoRef { src: string; alt: string; credit: string; page: string }
 
 /** Monta a URL do CDN com recorte e largura. */
-export const unsplash = (src: string, w = 1200) => (src ? `${src}?auto=format&fit=crop&w=${w}&q=70` : "");
+export const unsplash = (src: string, w = 1200) =>
+  src ? `${src}${src.includes("?") ? "&" : "?"}auto=format&fit=crop&w=${w}&q=70` : "";
 
 const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
@@ -44,7 +45,7 @@ export const photos = {
     community: { src: u("1522202176988-66273c2fd55f"), alt: "Três pessoas conversando e rindo em volta de uma mesa", credit: "Brooke Cagle", page: "https://unsplash.com/photos/three-people-sitting-in-front-of-table-laughing-together-g1Kr4Ozfoac" },
   } as Record<string, PhotoRef>,
   home: {
-    hero: { src: u("1775153014232-c97cbddb59cd"), alt: "Mulher trabalha no notebook sentada numa cadeira de acampamento, num mirante com vista para montanhas verdes", credit: "Erik Fabian", page: "https://unsplash.com/photos/woman-working-on-laptop-on-a-scenic-mountain-overlook-LGsUXVkt_Us" },
+    hero: { src: u("1775153014232-c97cbddb59cd") + "?rect=350,790,4205,3765", alt: "Mulher trabalha no notebook sentada numa cadeira de acampamento, num mirante com vista para montanhas verdes", credit: "Erik Fabian", page: "https://unsplash.com/photos/woman-working-on-laptop-on-a-scenic-mountain-overlook-LGsUXVkt_Us" },
     planning: { src: u("1499591934245-40b55745b905"), alt: "Pessoa anotando num caderno sobre um mapa", credit: "Glenn Carstens-Peters", page: "https://unsplash.com/photos/ZWD3Dx6aUJg" },
     travel: { src: u("1504150558240-0b4fd8946624"), alt: "Silhueta de viajante com mala diante da janela do aeroporto", credit: "yousef alfuhigi", page: "https://unsplash.com/photos/silhouette-of-man-holding-luggage-inside-airport-bMIlyKZHKMY" },
   } satisfies Record<string, PhotoRef>,
