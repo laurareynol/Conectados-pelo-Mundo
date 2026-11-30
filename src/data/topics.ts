@@ -59,7 +59,7 @@ export const topics: Topic[] = [
       { pt: "Vagas só com link da empresa. Nada de indicação paga.", en: "Job posts only with the company's link. No paid referrals.", es: "Vacantes solo con el enlace de la empresa. Nada de referidos pagados." },
       { pt: "Dúvida jurídica: diga se é CLT, PJ ou outro vínculo.", en: "Legal questions: say if you're employed, contractor or other.", es: "Dudas legales: di si eres empleado, contratista u otro." },
     ],
-    cover: { id: "aNqEFrYVnsS52", alt: "Gato de camiseta digitando num notebook no sofá", page: "https://giphy.com/gifs/aNqEFrYVnsS52" },
+    cover: { source: "tenor", id: "Ax7JUhhhMt4", slug: "angry-typing-kitty", position: "center 55%", alt: "Gato preto digitando rápido e bravo no notebook, na mesa da cozinha", page: "https://tenor.com/view/angry-typing-kitty-gif-224838385848627934" },
   },
   {
     slug: "moradia",
