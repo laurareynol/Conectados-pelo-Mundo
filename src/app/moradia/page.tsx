@@ -60,27 +60,7 @@ export default function HousingPage() {
       <PillarNav pillar="housing" />
       <PageHeader title={hs.title} subtitle={hs.subtitle} />
 
-      <section aria-labelledby="topics-title">
-        <h2 id="topics-title" className="text-title-2">{hs.topicsTitle}</h2>
-        <Reveal as="ul" stagger={0.05} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {housingTopics.map((topic) => {
-            const Icon = topicIcons[topic.icon];
-            const photo = photos.housing[topic.id];
-            return (
-              <RevealItem as="li" key={topic.id} className="group">
-                <Photo src={photo ? unsplash(photo.src, 700) : undefined} alt={photo?.alt ?? ""} zoom className="aspect-[16/9] w-full rounded-xl" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
-                <div className="pt-3">
-                  <h3 className="flex items-center gap-2 font-bold"><Icon className="h-4 w-4 text-primary" aria-hidden />{l(topic.title)}</h3>
-                  <p className="mt-2 text-sm text-muted">{l(topic.text)}</p>
-                  <p className="mt-2 text-xs text-muted"><span className="font-semibold">{t.common.tip}:</span> {l(topic.check)}</p>
-                </div>
-              </RevealItem>
-            );
-          })}
-        </Reveal>
-      </section>
-
-      <section aria-labelledby="dest-title" className="mt-12">
+      <section aria-labelledby="dest-title">
         <h2 id="dest-title" className="text-title-2">{hs.destinationsTitle}</h2>
         <p className="text-sm text-muted">{hs.destinationsText}</p>
         <Notice tone="demo" title={t.common.demoData} className="mt-4">{hs.demoNotice}</Notice>
@@ -125,6 +105,26 @@ export default function HousingPage() {
             ))}
           </div>
         ))}
+      </section>
+
+      <section aria-labelledby="topics-title" className="mt-12">
+        <h2 id="topics-title" className="text-title-2">{hs.topicsTitle}</h2>
+        <Reveal as="ul" stagger={0.05} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {housingTopics.map((topic) => {
+            const Icon = topicIcons[topic.icon];
+            const photo = photos.housing[topic.id];
+            return (
+              <RevealItem as="li" key={topic.id} className="group">
+                <Photo src={photo ? unsplash(photo.src, 700) : undefined} alt={photo?.alt ?? ""} zoom className="aspect-[16/9] w-full rounded-xl" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+                <div className="pt-3">
+                  <h3 className="flex items-center gap-2 font-bold"><Icon className="h-4 w-4 text-primary" aria-hidden />{l(topic.title)}</h3>
+                  <p className="mt-2 text-sm text-muted">{l(topic.text)}</p>
+                  <p className="mt-2 text-xs text-muted"><span className="font-semibold">{t.common.tip}:</span> {l(topic.check)}</p>
+                </div>
+              </RevealItem>
+            );
+          })}
+        </Reveal>
       </section>
     </div>
   );

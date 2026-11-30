@@ -117,7 +117,7 @@ export const topics: Topic[] = [
       { pt: "Nada de indicação de investimento ou link de afiliado.", en: "No investment tips or affiliate links.", es: "Nada de recomendaciones de inversión ni enlaces de afiliado." },
       { pt: "Valores com moeda e mês de referência.", en: "Amounts with currency and reference month.", es: "Valores con moneda y mes de referencia." },
     ],
-    cover: { source: "tenor", id: "WLrC9Vcfwpg", slug: "cat-orange-cat", fullFit: "contain", fullPosition: "80% center", alt: "Gato laranja sentado contando um maço de notas de dinheiro", page: "https://tenor.com/view/cat-orange-cat-money-counting-money-dollar-cat-gif-6393636979990315672" },
+    cover: { source: "tenor", id: "XzBJjGbugb8", slug: "paws-off-my-money", position: "center 25%", alt: "Gato cinza puxando para si um maço de dinheiro que uma mão tenta pegar", page: "https://tenor.com/view/paws-off-my-money-cat-kitty-cute-gif-17673073" },
   },
   {
     slug: "seguranca",
