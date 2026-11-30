@@ -44,7 +44,7 @@ export const photos = {
     community: { src: u("1522202176988-66273c2fd55f"), alt: "Três pessoas conversando e rindo em volta de uma mesa", credit: "Brooke Cagle", page: "https://unsplash.com/photos/three-people-sitting-in-front-of-table-laughing-together-g1Kr4Ozfoac" },
   } as Record<string, PhotoRef>,
   home: {
-    hero: { src: u("1633113214698-485cdb2f56fd"), alt: "Três jovens conversam e riem num coworking, com um notebook aberto", credit: "Surface", page: "https://unsplash.com/photos/three-coworkers-talking-on-zoom-with-someone-on-their-surface-laptop-XdWkFaHI97c" },
+    hero: { src: u("1775153014232-c97cbddb59cd"), alt: "Mulher trabalha no notebook sentada numa cadeira de acampamento, num mirante com vista para montanhas verdes", credit: "Erik Fabian", page: "https://unsplash.com/photos/woman-working-on-laptop-on-a-scenic-mountain-overlook-LGsUXVkt_Us" },
     planning: { src: u("1499591934245-40b55745b905"), alt: "Pessoa anotando num caderno sobre um mapa", credit: "Glenn Carstens-Peters", page: "https://unsplash.com/photos/ZWD3Dx6aUJg" },
     travel: { src: u("1504150558240-0b4fd8946624"), alt: "Silhueta de viajante com mala diante da janela do aeroporto", credit: "yousef alfuhigi", page: "https://unsplash.com/photos/silhouette-of-man-holding-luggage-inside-airport-bMIlyKZHKMY" },
   } satisfies Record<string, PhotoRef>,

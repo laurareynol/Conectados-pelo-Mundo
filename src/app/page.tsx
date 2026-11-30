@@ -276,7 +276,7 @@ function HeroVisual() {
         src={unsplash(photos.home.hero.src, 1400)}
         alt={photos.home.hero.alt}
         priority
-        position="center 30%"
+        position="32% center"
         className="aspect-[4/5] w-full rounded-2xl sm:aspect-[5/4] lg:aspect-[4/5]"
         sizes="(min-width: 1024px) 45vw, 100vw"
       />
