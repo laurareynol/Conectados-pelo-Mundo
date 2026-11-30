@@ -1,11 +1,12 @@
 "use client";
 
 import {
-  ArrowRight, Check, FileCheck2, Home, ListChecks, Scale, ShieldCheck, Users, Wallet, Wifi,
+  ArrowRight, FileCheck2, Home, ListChecks, Scale, ShieldCheck, Users, Wallet, Wifi,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { Nana } from "@/components/brand/Nana";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { Avatar } from "@/components/ui/Avatar";
@@ -23,8 +24,12 @@ const testimonialAvatar: Record<string, string> = { t1: "julia", t2: "diego", t3
 export default function HomePage() {
   const { t, l } = useI18n();
   const { signedIn } = useSession();
+  const router = useRouter();
   const h = t.home;
   const startHref = signedIn ? "/painel" : "/onboarding";
+
+  // A página inicial apresenta o produto; quem já entrou vai direto para o painel.
+  useEffect(() => { if (signedIn) router.replace("/painel"); }, [signedIn, router]);
 
   const dimensions = [
     { icon: ListChecks, ...h.dimensions.planning },
@@ -232,12 +237,12 @@ export default function HomePage() {
 
       {/* CTA FINAL */}
       <section className="container py-20">
-        <Reveal className="flex flex-col items-start gap-6 rounded-2xl bg-primary px-8 py-10 text-primary-fg sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal className="flex flex-col items-start gap-6 rounded-2xl bg-[#0E5E63] px-8 py-10 text-[#FAF6F1] sm:px-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex max-w-2xl items-center gap-6">
             <Nana pose="comemorando" tone="sand" className="hidden h-28 w-28 shrink-0 sm:block" />
             <div>
-            <h2 className="text-title-2 text-primary-fg sm:text-title-1">{h.finalTitle}</h2>
-            <p className="mt-2 text-primary-fg/80">{h.finalText}</p>
+            <h2 className="text-title-2 text-[#FAF6F1] sm:text-title-1">{h.finalTitle}</h2>
+            <p className="mt-2 text-[#FAF6F1]/80">{h.finalText}</p>
             </div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -250,16 +255,15 @@ export default function HomePage() {
   );
 }
 
-/** Foto real + prévia do planejador que dá para marcar. A Nana acena (boas-vindas). */
+/**
+ * Foto real + prévia do planejador. Para quem ainda não entrou, o card mostra
+ * como o plano começa (sem progresso inventado) e leva ao planejador, que é aberto.
+ */
 function HeroVisual() {
   const { t } = useI18n();
   const h = t.home;
   const reduce = useReducedMotion();
-  const [done, setDone] = useState([true, true, false]);
   const items = [h.previewItem1, h.previewItem2, h.previewItem3];
-  // 12 tarefas no total; a prévia começa em 7 concluídas, como no texto original.
-  const completed = 5 + done.filter(Boolean).length;
-  const pct = Math.round((completed / 12) * 100);
 
   return (
     <motion.figure
@@ -285,53 +289,26 @@ function HeroVisual() {
       >
         {/* Nana fica dentro do card: petróleo sobre fundo claro, como pede o manual. */}
         <div className="flex items-end gap-3">
-          <div className="flex flex-1 items-center justify-between">
+          <div className="flex-1">
             <p className="font-display font-bold">{h.previewTitle}</p>
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span
-                key={pct}
-                className="text-sm font-semibold tabular-nums text-primary"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 8 }}
-              >
-                {pct}%
-              </motion.span>
-            </AnimatePresence>
+            <p className="text-xs text-muted">{h.previewTasks}</p>
           </div>
           <Nana pose="acenando" className="-mt-2 h-14 w-14 shrink-0" />
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-          <motion.div className="h-full rounded-full bg-primary" animate={{ width: `${pct}%` }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} />
-        </div>
-        <ul className="mt-3 divide-y divide-border">
+        <ol className="mt-3 divide-y divide-border border-t border-border">
           {items.map((label, i) => (
-            <li key={label}>
-              <button
-                type="button"
-                aria-pressed={done[i]}
-                onClick={() => setDone((d) => d.map((v, j) => (j === i ? !v : v)))}
-                className="flex min-h-[44px] w-full items-center gap-3 py-2 text-left text-sm"
-              >
-                <span
-                  className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-200",
-                    done[i] ? "border-success bg-success text-white" : "border-border",
-                  )}
-                >
-                  <AnimatePresence>
-                    {done[i] && (
-                      <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 22 }}>
-                        <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </span>
-                <span className={cn("transition-colors duration-200", done[i] && "text-muted line-through")}>{label}</span>
-              </button>
+            <li key={label} className="flex min-h-[44px] items-center gap-3 py-2 text-sm">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-soft font-display text-xs font-bold text-primary" aria-hidden>
+                {i + 1}
+              </span>
+              {label}
             </li>
           ))}
-        </ul>
+        </ol>
+        <Link href="/planejador" className="group mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary">
+          {h.previewCta}
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+        </Link>
       </motion.div>
       <figcaption className="mt-12 text-xs text-muted sm:text-right">{h.previewCaption}</figcaption>
     </motion.figure>

@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -64,6 +64,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           </div>
 
           <nav aria-label={t.nav.mainNav} className="container flex-1 overflow-y-auto pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
+            {/* Busca fora do cabeçalho: no celular, ela é a primeira linha do menu */}
+            <Link href="/busca" onClick={onClose} className="mb-4 flex min-h-[48px] items-center gap-3 rounded-lg border border-border bg-surface px-4 text-base text-muted">
+              <Search className="h-5 w-5" aria-hidden />{t.common.search}
+            </Link>
             <motion.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }} className="divide-y divide-border border-y border-border">
               {main.map((it) => {
                 const active = it.href === "/" ? pathname === "/" : !it.href.startsWith("/#") && isActive(pathname, it.href, it.match);

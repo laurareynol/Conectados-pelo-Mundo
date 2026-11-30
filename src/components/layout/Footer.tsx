@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useI18n } from "@/i18n/I18nProvider";
 import { LogoMark } from "./Logo";
+import { PreferencesInline } from "./PreferencesMenu";
 
 export function Footer() {
   const { t } = useI18n();
   const cols = [
-    { title: t.footer.platform, links: [["/planejador", t.nav.planner], ["/trabalho", t.nav.work], ["/moradia", t.nav.housing], ["/comunidade", t.nav.community]] },
+    { title: t.footer.platform, links: [["/planejador", t.nav.planner], ["/trabalho", t.nav.work], ["/moradia", t.nav.housing], ["/comunidade", t.nav.community], ["/busca", t.common.search]] },
     { title: t.footer.support, links: [["/trabalho/guia", t.nav.guide], ["/seguranca", t.nav.safety], ["/seguranca#denuncia", t.safety.reportTitle], ["/perfil", t.nav.profile]] },
     { title: t.footer.legal, links: [["/termos", t.nav.terms], ["/privacidade", t.nav.privacy]] },
   ];
@@ -30,9 +31,12 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-border">
-        <div className="container flex flex-col gap-1 py-4 text-xs text-muted sm:flex-row sm:justify-between">
-          <span>{t.footer.rights}</span>
-          <span>{t.footer.demo}</span>
+        <div className="container flex flex-col gap-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>{t.footer.rights}</p>
+            <p>{t.footer.demo}</p>
+          </div>
+          <PreferencesInline />
         </div>
       </div>
     </footer>

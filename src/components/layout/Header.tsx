@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search } from "lucide-react";
+import { Menu } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,7 +12,6 @@ import { LinkButton } from "../ui/Button";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { isActive, navItems, publicNav, safetyItem } from "./nav";
-import { PreferencesMenu } from "./PreferencesMenu";
 import { SearchDialog } from "./SearchDialog";
 import { UserMenu } from "./UserMenu";
 
@@ -44,11 +43,13 @@ export function Header() {
 
   return (
     <header className={cn("sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-200", scrolled ? "border-b border-border bg-bg/95 shadow-card" : "border-b border-transparent bg-bg")}>
-      <div className={cn("container flex items-center gap-4 transition-[height] duration-200", scrolled ? "h-14" : "h-16")}>
-        <Logo label={`${t.common.appName}, ${t.nav.home}`} href={signedIn ? "/painel" : "/"} />
+      {/* Três colunas: marca, navegação no centro e a entrada (ou o avatar) à direita.
+          Busca fica no atalho Ctrl K, no rodapé e no menu do celular; idioma e tema, no rodapé e nos menus. */}
+      <div className={cn("container flex items-center gap-4 transition-[height] duration-200 lg:grid lg:grid-cols-[1fr_auto_1fr]", scrolled ? "h-14" : "h-16")}>
+        <div className="justify-self-start"><Logo label={`${t.common.appName}, ${t.nav.home}`} href={signedIn ? "/painel" : "/"} /></div>
 
         {/* Navegação: a pílula desliza até a aba ativa */}
-        <nav aria-label={t.nav.mainNav} className="ml-2 hidden flex-1 justify-center lg:flex">
+        <nav aria-label={t.nav.mainNav} className="hidden lg:flex">
           <ul className="flex items-center gap-0.5 rounded-full bg-surface-2/70 p-1">
             {items.map((item) => {
               const active = !item.href.startsWith("/#") && isActive(pathname, item.href, item.match);
@@ -77,20 +78,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 lg:ml-0">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="hidden h-10 items-center gap-2 rounded-lg px-2.5 text-sm text-fg/80 transition-colors hover:bg-surface-2 hover:text-fg md:inline-flex"
-            aria-label={t.search.open}
-          >
-            <Search className="h-4 w-4" aria-hidden />
-            <kbd className="hidden rounded border border-border px-1.5 text-[11px] text-muted xl:inline">Ctrl K</kbd>
-          </button>
-          <button type="button" onClick={() => setSearchOpen(true)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-fg/80 hover:bg-surface-2 md:hidden" aria-label={t.search.open}>
-            <Search className="h-5 w-5" aria-hidden />
-          </button>
-          <div className="hidden lg:block"><PreferencesMenu /></div>
+        <div className="ml-auto flex items-center gap-1 justify-self-end lg:ml-0">
           {signedIn ? (
             <div className="hidden sm:block"><UserMenu /></div>
           ) : (

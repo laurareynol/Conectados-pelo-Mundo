@@ -1,8 +1,6 @@
 "use client";
 
-import { ChevronDown, Moon, Settings2, Sun } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import { locales, localeMeta, type Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
@@ -52,49 +50,40 @@ export function PreferencesControls({ onPick }: { onPick?: () => void }) {
   );
 }
 
-export function PreferencesMenu() {
-  const { t, locale } = useI18n();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    window.addEventListener("pointerdown", onDown);
-    window.addEventListener("keydown", onKey);
-    return () => { window.removeEventListener("pointerdown", onDown); window.removeEventListener("keydown", onKey); };
-  }, [open]);
-
+/**
+ * Idioma e tema em uma linha só (rodapé e menu do avatar): três botões de idioma
+ * e um botão que alterna o tema.
+ */
+export function PreferencesInline({ className }: { className?: string }) {
+  const { locale, setLocale, t } = useI18n();
+  const { theme, toggle } = useTheme();
+  const next = theme === "dark" ? t.theme.light : t.theme.dark;
   return (
-    <div ref={ref} className="relative">
+    <div className={cn("flex items-center gap-2", className)}>
+      <div role="group" aria-label={t.language.label} className="flex rounded-lg border border-border p-0.5">
+        {locales.map((l: Locale) => (
+          <button
+            key={l}
+            type="button"
+            lang={localeMeta[l].htmlLang}
+            aria-pressed={l === locale}
+            aria-label={localeMeta[l].label}
+            onClick={() => { if (l !== locale) setLocale(l); }}
+            className={cn("min-h-[36px] min-w-[40px] rounded-md px-2 text-xs font-semibold uppercase transition-colors", l === locale ? "bg-primary-soft text-primary" : "text-muted hover:text-fg")}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        className="inline-flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-fg/80 transition-colors hover:bg-surface-2 hover:text-fg"
+        onClick={toggle}
+        aria-label={`${t.theme.toggle}: ${next}`}
+        title={next}
+        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:text-fg"
       >
-        <Settings2 className="h-4 w-4" aria-hidden />
-        <span className="uppercase">{locale}</span>
-        <span className="sr-only">{t.nav.preferences}</span>
-        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")} aria-hidden />
+        {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            role="dialog"
-            aria-label={t.nav.preferences}
-            initial={{ opacity: 0, y: -6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.12 } }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute right-0 top-12 z-50 w-72 origin-top-right rounded-xl border border-border bg-surface p-4 shadow-lift"
-          >
-            <PreferencesControls />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

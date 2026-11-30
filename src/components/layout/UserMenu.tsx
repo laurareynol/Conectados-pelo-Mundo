@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useStore } from "@/store/AppStore";
 import { Avatar } from "../ui/Avatar";
+import { PreferencesInline } from "./PreferencesMenu";
 
 /** Menu do avatar (quem entrou): perfil, salvos, conversas e sair. */
 export function UserMenu() {
@@ -54,6 +55,7 @@ export function UserMenu() {
                 <Icon className="h-4 w-4 text-muted" aria-hidden />{label}
               </Link>
             ))}
+            <PreferencesInline className="mt-1 border-t border-border px-1 pt-2" />
             <button
               type="button"
               role="menuitem"
