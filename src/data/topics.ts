@@ -45,7 +45,7 @@ export const topics: Topic[] = [
       { pt: "Conte seu ponto de partida: cidade, trabalho e prazo.", en: "Share where you're starting from: city, job and timeline.", es: "Cuenta tu punto de partida: ciudad, trabajo y plazo." },
       { pt: "Não existe pergunta básica demais aqui.", en: "No question is too basic here.", es: "Aquí ninguna pregunta es demasiado básica." },
     ],
-    cover: { id: "kUvgyMBzczMMo", alt: "Asa do avião sobre as nuvens vista pela janela", page: "https://giphy.com/gifs/kUvgyMBzczMMo" },
+    cover: { id: "kUvgyMBzczMMo", position: "20% center", alt: "Asa do avião sobre as nuvens vista pela janela", page: "https://giphy.com/gifs/kUvgyMBzczMMo" },
   },
   {
     slug: "trabalho",
