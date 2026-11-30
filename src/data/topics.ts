@@ -10,7 +10,9 @@ export interface Topic {
   category: PostCategory;
   description: Localized;
   rules: Localized[];
-  cover: { id: string; alt: string; page: string; position?: string; source?: "giphy" | "tenor"; slug?: string };
+  cover: { id: string; alt: string; page: string; position?: string; source?: "giphy" | "tenor"; slug?: string;
+    /** "contain" mostra o GIF inteiro, com fundo desfocado (útil para GIF em pé). */
+    fullFit?: "contain"; fullPosition?: string };
 }
 
 export const giphy = {
@@ -115,7 +117,7 @@ export const topics: Topic[] = [
       { pt: "Nada de indicação de investimento ou link de afiliado.", en: "No investment tips or affiliate links.", es: "Nada de recomendaciones de inversión ni enlaces de afiliado." },
       { pt: "Valores com moeda e mês de referência.", en: "Amounts with currency and reference month.", es: "Valores con moneda y mes de referencia." },
     ],
-    cover: { source: "tenor", id: "_JwaWXyidxU", slug: "cat-take-money", position: "center 45%", alt: "Pata de gato puxando notas de dinheiro para debaixo do sofá", page: "https://tenor.com/view/cat-take-money-gif-18202452765570135829" },
+    cover: { source: "tenor", id: "WLrC9Vcfwpg", slug: "cat-orange-cat", fullFit: "contain", fullPosition: "80% center", alt: "Gato laranja sentado contando um maço de notas de dinheiro", page: "https://tenor.com/view/cat-orange-cat-money-counting-money-dollar-cat-gif-6393636979990315672" },
   },
   {
     slug: "seguranca",
