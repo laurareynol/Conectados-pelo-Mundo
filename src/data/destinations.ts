@@ -1,7 +1,7 @@
 import type { Destination } from "./types";
 
 /**
- * DESTINOS DE DEMONSTRAÇÃO — custos, índices de conectividade/segurança,
+ * DESTINOS DE DEMONSTRAÇÃO — custos, índice de conectividade,
  * coworkings e comentários são ilustrativos e fictícios.
  * Confirme sempre em fontes atualizadas antes de qualquer decisão.
  * Valores em reais (BRL). Destinos nacionais vêm primeiro (recorte do TCC, achado A5).
@@ -19,7 +19,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−3",
     monthlyCost: { min: 5000, max: 8200 },
     connectivity: 82,
-    safety: 4,
     housing: ["longStay", "apartment", "workExchange"],
     palette: ["#1E6F8A", "#A7D3D4", "#F6EFE3"],
     coworkings: [
@@ -52,7 +51,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−3",
     monthlyCost: { min: 3500, max: 5600 },
     connectivity: 58,
-    safety: 4,
     housing: ["longStay", "workExchange", "temporary"],
     palette: ["#5B7F3A", "#E3B36A", "#F3EDE2"],
     coworkings: [
@@ -85,7 +83,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−3",
     monthlyCost: { min: 4000, max: 6800 },
     connectivity: 78,
-    safety: 3,
     housing: ["apartment", "longStay", "coliving"],
     palette: ["#C2571A", "#2E86AB", "#F4ECDF"],
     coworkings: [
@@ -118,7 +115,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−3",
     monthlyCost: { min: 4200, max: 6600 },
     connectivity: 84,
-    safety: 3,
     housing: ["apartment", "longStay", "temporary"],
     palette: ["#7A4E2D", "#D9A441", "#F2ECE3"],
     coworkings: [
@@ -148,7 +144,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−3",
     monthlyCost: { min: 3900, max: 6300 },
     connectivity: 83,
-    safety: 3,
     housing: ["apartment", "coliving", "longStay"],
     palette: ["#0F7C8C", "#F0A35E", "#F3EEE5"],
     coworkings: [
@@ -170,6 +165,134 @@ export const destinations: Destination[] = [
     comments: [],
   },
   {
+    id: "rio-de-janeiro",
+    city: { pt: "Rio de Janeiro" },
+    country: { pt: "Brasil", en: "Brazil", es: "Brasil" },
+    region: "brazil",
+    languages: ["pt"],
+    timezone: "UTC−3",
+    monthlyCost: { min: 5500, max: 9500 },
+    connectivity: 85,
+    housing: ["apartment", "coliving", "longStay"],
+    palette: ["#1F5F8B", "#E8B04B", "#F4EEE4"],
+    coworkings: [
+      { name: "Santa Teresa Hub (exemplo)", note: { pt: "Mesas fixas e cabines para chamadas", en: "Fixed desks and call booths", es: "Escritorios fijos y cabinas para llamadas" } },
+      { name: "Centro Coletivo (exemplo)", note: { pt: "Perto do metrô", en: "Close to the subway", es: "Cerca del metro" } },
+    ],
+    summary: {
+      pt: "Cidade grande com boa internet e muitos coworkings. O custo varia muito entre bairros, e o deslocamento pesa na rotina.",
+      en: "A big city with good internet and many coworkings. Costs vary a lot between neighborhoods, and commuting weighs on the routine.",
+      es: "Ciudad grande con buena internet y muchos coworkings. El costo varía mucho entre barrios y los traslados pesan en la rutina.",
+    },
+    highlights: [
+      { pt: "Mesmo fuso e sem câmbio", en: "Same time zone and no currency exchange", es: "Mismo huso y sin cambio de moneda" },
+      { pt: "Muitas opções de coworking e eventos", en: "Many coworking options and events", es: "Muchas opciones de coworking y eventos" },
+    ],
+    considerations: [
+      { pt: "Aluguel por temporada caro na zona sul e no verão", en: "Seasonal rentals are pricey in the south zone and in summer", es: "Alquiler temporario caro en la zona sur y en verano" },
+      { pt: "Pesquise o trajeto entre moradia e coworking", en: "Research the route between home and coworking", es: "Investiga el trayecto entre vivienda y coworking" },
+    ],
+    comments: [
+      { id: "rjc1", authorId: "lucas", lang: "pt", createdAt: ago(9), text: "Fiquei em Botafogo e trabalhei de um coworking a duas estações de metrô. Ajudou a não depender de carro de aplicativo." },
+    ],
+  },
+  {
+    id: "curitiba",
+    city: { pt: "Curitiba" },
+    country: { pt: "Brasil", en: "Brazil", es: "Brasil" },
+    region: "brazil",
+    languages: ["pt"],
+    timezone: "UTC−3",
+    monthlyCost: { min: 3800, max: 6200 },
+    connectivity: 86,
+    housing: ["apartment", "longStay"],
+    palette: ["#2F6B4F", "#C9D8C5", "#F3EFE6"],
+    coworkings: [
+      { name: "Batel Work (exemplo)", note: { pt: "Ambiente silencioso, bom para reuniões", en: "Quiet space, good for meetings", es: "Ambiente silencioso, bueno para reuniones" } },
+      { name: "Rebouças Digital (exemplo)", note: { pt: "Passe diário acessível", en: "Affordable day pass", es: "Pase diario accesible" } },
+    ],
+    summary: {
+      pt: "Capital organizada, com transporte público estruturado e custo moderado. O inverno é frio para quem vem de outras regiões.",
+      en: "An organized state capital with structured public transit and moderate costs. Winter is cold for people from other regions.",
+      es: "Capital organizada, con transporte público estructurado y costo moderado. El invierno es frío para quien viene de otras regiones.",
+    },
+    highlights: [
+      { pt: "Internet estável na maior parte da cidade", en: "Stable internet in most of the city", es: "Internet estable en la mayor parte de la ciudad" },
+      { pt: "Bom primeiro teste de rotina fora de casa", en: "A good first test of routine away from home", es: "Buena primera prueba de rutina fuera de casa" },
+    ],
+    considerations: [
+      { pt: "Inverno frio e úmido: leve roupa adequada", en: "Cold, damp winter: pack accordingly", es: "Invierno frío y húmedo: lleva ropa adecuada" },
+      { pt: "Menos oferta de coliving", en: "Fewer coliving options", es: "Menos oferta de coliving" },
+    ],
+    comments: [
+      { id: "cwc1", authorId: "julia", lang: "pt", createdAt: ago(21), text: "Foi minha primeira viagem trabalhando. Fiquei um mês num apartamento perto do centro e consegui manter os mesmos horários de casa." },
+    ],
+  },
+  {
+    id: "porto-alegre",
+    city: { pt: "Porto Alegre" },
+    country: { pt: "Brasil", en: "Brazil", es: "Brasil" },
+    region: "brazil",
+    languages: ["pt"],
+    timezone: "UTC−3",
+    monthlyCost: { min: 3700, max: 6000 },
+    connectivity: 83,
+    housing: ["apartment", "longStay", "coliving"],
+    palette: ["#8A4B2A", "#E3C9A8", "#F5EFE6"],
+    coworkings: [
+      { name: "Gasômetro Lab (exemplo)", note: { pt: "Vista para o Guaíba", en: "Views over the Guaíba", es: "Vista al Guaíba" } },
+      { name: "Moinhos Desk (exemplo)", note: { pt: "Planos mensais", en: "Monthly plans", es: "Planes mensuales" } },
+    ],
+    summary: {
+      pt: "Cidade com vida cultural e universitária ativa e custo moderado. Fica perto do Uruguai e da Argentina para um próximo passo.",
+      en: "A city with an active cultural and university life and moderate costs. Close to Uruguay and Argentina for a next step.",
+      es: "Ciudad con vida cultural y universitaria activa y costo moderado. Queda cerca de Uruguay y Argentina para un próximo paso.",
+    },
+    highlights: [
+      { pt: "Custo de moradia moderado", en: "Moderate housing costs", es: "Costo de vivienda moderado" },
+      { pt: "Comunidade de tecnologia ativa", en: "Active tech community", es: "Comunidad tecnológica activa" },
+    ],
+    considerations: [
+      { pt: "Confira áreas afetadas por enchentes recentes antes de alugar", en: "Check areas affected by recent floods before renting", es: "Revisa zonas afectadas por inundaciones recientes antes de alquilar" },
+      { pt: "Verão quente e inverno frio", en: "Hot summer and cold winter", es: "Verano caluroso e invierno frío" },
+    ],
+    comments: [
+      { id: "poc1", authorId: "ana", lang: "pt", createdAt: ago(27), text: "Pergunte ao anfitrião se o prédio tem gerador. Ter energia estável fez diferença nas semanas de chuva forte." },
+    ],
+  },
+  {
+    id: "fortaleza",
+    city: { pt: "Fortaleza" },
+    country: { pt: "Brasil", en: "Brazil", es: "Brasil" },
+    region: "brazil",
+    languages: ["pt"],
+    timezone: "UTC−3",
+    monthlyCost: { min: 3500, max: 6000 },
+    connectivity: 84,
+    housing: ["apartment", "longStay", "workExchange"],
+    palette: ["#0F7C8C", "#F2C14E", "#F6EFE2"],
+    coworkings: [
+      { name: "Iracema Coletivo (exemplo)", note: { pt: "Perto da orla", en: "Near the waterfront", es: "Cerca de la costanera" } },
+      { name: "Aldeota Office (exemplo)", note: { pt: "Salas privativas por hora", en: "Private rooms by the hour", es: "Salas privadas por hora" } },
+    ],
+    summary: {
+      pt: "Calor o ano todo e custo moderado. A cidade recebe cabos submarinos de internet, e a conexão costuma ser boa nos bairros centrais.",
+      en: "Warm all year and moderately priced. The city is a landing point for submarine internet cables, and connections are usually good in central areas.",
+      es: "Calor todo el año y costo moderado. La ciudad recibe cables submarinos de internet y la conexión suele ser buena en los barrios centrales.",
+    },
+    highlights: [
+      { pt: "Clima quente e estável", en: "Warm, stable weather", es: "Clima cálido y estable" },
+      { pt: "Mesmo fuso e sem câmbio", en: "Same time zone and no currency exchange", es: "Mismo huso y sin cambio de moneda" },
+    ],
+    considerations: [
+      { pt: "Calor forte: confira ar-condicionado no anúncio", en: "Strong heat: check for air conditioning in the listing", es: "Calor fuerte: revisa si el anuncio tiene aire acondicionado" },
+      { pt: "Preços sobem em julho e no fim do ano", en: "Prices rise in July and at year-end", es: "Los precios suben en julio y a fin de año" },
+    ],
+    comments: [
+      { id: "fzc1", authorId: "kwame", lang: "en", createdAt: ago(14), text: "Great internet in Meireles. I'd book the first week near a coworking and only then choose a longer rental." },
+    ],
+  },
+  {
     id: "lisboa",
     city: { pt: "Lisboa", en: "Lisbon", es: "Lisboa" },
     country: { pt: "Portugal", en: "Portugal", es: "Portugal" },
@@ -178,7 +301,6 @@ export const destinations: Destination[] = [
     timezone: "UTC+0",
     monthlyCost: { min: 8800, max: 13200 },
     connectivity: 88,
-    safety: 4,
     housing: ["coliving", "longStay", "apartment"],
     palette: ["#0E5E63", "#F2B880", "#E9E4D8"],
     coworkings: [
@@ -214,7 +336,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−6",
     monthlyCost: { min: 6600, max: 10400 },
     connectivity: 79,
-    safety: 3,
     housing: ["coliving", "apartment", "temporary"],
     palette: ["#BE5436", "#F4D35E", "#2D3047"],
     coworkings: [
@@ -249,7 +370,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−3",
     monthlyCost: { min: 5500, max: 9400 },
     connectivity: 74,
-    safety: 3,
     housing: ["apartment", "temporary", "longStay"],
     palette: ["#3858A5", "#E8C9A0", "#F5F1EA"],
     coworkings: [
@@ -269,7 +389,7 @@ export const destinations: Destination[] = [
       { pt: "Contratos de aluguel temporário variam muito", en: "Temporary rental contracts vary a lot", es: "Los contratos de alquiler temporario varían mucho" },
     ],
     comments: [
-      { id: "bc1", authorId: "camila", lang: "es", createdAt: ago(18), text: "Consulten siempre cómo conviene pagar el alquiler antes de llegar; las condiciones cambian rápido." },
+      { id: "bc1", authorId: "diego", lang: "es", createdAt: ago(18), text: "Consulten siempre cómo conviene pagar el alquiler antes de llegar; las condiciones cambian rápido." },
     ],
   },
   {
@@ -281,7 +401,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−5",
     monthlyCost: { min: 5000, max: 8200 },
     connectivity: 76,
-    safety: 3,
     housing: ["coliving", "apartment", "workExchange"],
     palette: ["#157A4A", "#F1C27D", "#EFEAE0"],
     coworkings: [
@@ -302,7 +421,7 @@ export const destinations: Destination[] = [
       { pt: "Fuso 2 horas atrás de Brasília", en: "2 hours behind Brasília", es: "2 horas detrás de Brasilia" },
     ],
     comments: [
-      { id: "mdc1", authorId: "camila", lang: "es", createdAt: ago(6), text: "Busquen barrios fuera de los más turísticos: se integra mejor con la comunidad local y los precios son más justos." },
+      { id: "mdc1", authorId: "diego", lang: "es", createdAt: ago(6), text: "Busquen barrios fuera de los más turísticos: se integra mejor con la comunidad local y los precios son más justos." },
       { id: "mdc2", authorId: "diego", lang: "en", createdAt: ago(50), text: "The coliving I stayed at had backup power, which saved me during two client demos." },
     ],
   },
@@ -315,7 +434,6 @@ export const destinations: Destination[] = [
     timezone: "UTC+1",
     monthlyCost: { min: 8200, max: 12100 },
     connectivity: 90,
-    safety: 4,
     housing: ["apartment", "coliving", "longStay"],
     palette: ["#6B4FA0", "#F3B391", "#F1ECE4"],
     coworkings: [
@@ -335,7 +453,7 @@ export const destinations: Destination[] = [
       { pt: "Fuso 4 horas à frente de Brasília", en: "4 hours ahead of Brasília", es: "4 horas por delante de Brasilia" },
     ],
     comments: [
-      { id: "vc1", authorId: "kwame", lang: "en", createdAt: ago(15), text: "Very calm city to work from. Do your homework on visa requirements for your specific nationality — it really differs." },
+      { id: "vc1", authorId: "kwame", lang: "en", createdAt: ago(15), text: "Very calm city to work from. Do your homework on visa requirements for your specific nationality, because it really differs." },
     ],
   },
   {
@@ -347,7 +465,6 @@ export const destinations: Destination[] = [
     timezone: "UTC+7",
     monthlyCost: { min: 4400, max: 7200 },
     connectivity: 80,
-    safety: 4,
     housing: ["longStay", "coliving", "temporary"],
     palette: ["#B82630", "#E9C46A", "#F4EFE6"],
     coworkings: [
@@ -381,7 +498,6 @@ export const destinations: Destination[] = [
     timezone: "UTC−3",
     monthlyCost: { min: 7700, max: 11600 },
     connectivity: 86,
-    safety: 4,
     housing: ["apartment", "longStay", "temporary"],
     palette: ["#2D6A8E", "#D9C5A0", "#F2EEE6"],
     coworkings: [

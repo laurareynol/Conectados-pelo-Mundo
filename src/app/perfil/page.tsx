@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarColors, defaultProfile } from "@/lib/profile";
 import { Download, ImagePlus, RefreshCw, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -7,7 +8,7 @@ import { SavedList, useResolvedSaved } from "@/components/features/SavedList";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Field, Input, Select, Switch, Textarea } from "@/components/ui/Field";
@@ -28,15 +29,7 @@ const areas: (JobArea | "other")[] = ["design", "development", "marketing", "dat
 const workTypes: WorkType[] = ["clt", "pj", "freelancer", "autonomous", "entrepreneur", "other"];
 const stages: Stage[] = ["remote", "onsite", "nomad", "exploring"];
 const experiences: ExperienceLevel[] = ["none", "first", "some", "experienced"];
-const colors = ["#0E5E63", "#3858A5", "#BE5436", "#157A4A", "#6B4FA0", "#925806", "#B82630", "#1E6F8A"];
-
-function defaultProfile(locale: LanguageCode): UserProfile {
-  return {
-    name: "", stage: "exploring", area: "other", workType: "other", destination: "", regions: [], timeframe: "undecided", concerns: [],
-    languages: [locale], experience: "none", interests: [], mentor: false, bio: "", avatarColor: colors[0],
-    privacy: { visibility: "community", showLocation: true, allowMessages: true, showProgress: false }, createdAt: new Date().toISOString(),
-  };
-}
+const colors = avatarColors;
 
 /** Redimensiona a imagem para no máximo 256px e retorna um data URL compacto. */
 function resizeImage(file: File): Promise<string> {
@@ -125,7 +118,7 @@ export default function ProfilePage() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <form onSubmit={save} className="min-w-0 space-y-4" noValidate>
-          <Card as="section" aria-labelledby="sec-about" className="p-5 sm:p-6">
+          <Section as="section" aria-labelledby="sec-about" className="p-5 sm:p-6">
             <h2 id="sec-about" className="text-lg font-semibold">{pr.about}</h2>
 
             <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -193,9 +186,9 @@ export default function ProfilePage() {
             <div className="mt-5 border-t border-border pt-3">
               <Switch checked={form.mentor} onChange={(v) => set("mentor", v)} label={pr.mentor} description={pr.mentorHint} />
             </div>
-          </Card>
+          </Section>
 
-          <Card as="section" aria-labelledby="sec-privacy" className="p-5 sm:p-6">
+          <Section as="section" aria-labelledby="sec-privacy" className="p-5 sm:p-6">
             <h2 id="sec-privacy" className="text-lg font-semibold">{pr.privacy}</h2>
             <fieldset className="mt-4">
               <legend className="mb-2 text-sm font-medium">{pr.visibility}</legend>
@@ -213,40 +206,40 @@ export default function ProfilePage() {
               <Switch checked={form.privacy.allowMessages} onChange={(v) => setPrivacy("allowMessages", v)} label={pr.allowMessages} />
               <Switch checked={form.privacy.showProgress} onChange={(v) => setPrivacy("showProgress", v)} label={pr.showProgress} />
             </div>
-          </Card>
+          </Section>
 
-          <div className="sticky bottom-20 z-10 flex items-center justify-end gap-3 rounded-2xl border border-border bg-surface p-3 shadow-lift lg:bottom-4">
+          <div className="sticky bottom-20 z-10 flex items-center justify-end gap-3 rounded-xl border border-border bg-surface p-3 shadow-lift lg:bottom-4">
             {dirty && <p className="mr-auto text-sm text-warning" role="status">{pr.unsaved}</p>}
             <Button type="submit" loading={saving}>{pr.saveProfile}</Button>
           </div>
         </form>
 
         <aside className="space-y-4">
-          <Card as="section" aria-labelledby="sec-plan" className="p-5">
+          <Section as="section" aria-labelledby="sec-plan" className="p-5">
             <h2 id="sec-plan" className="font-semibold">{pr.planning}</h2>
             <p className="mt-2 text-sm text-muted">{fmt(t.dashboard.tasksDone, { done: progress.done, total: progress.total })}</p>
             <Progress className="mt-2" value={progress.percent} label={`${pr.planning}: ${progress.percent}%`} />
             <Link href="/planejador" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">{t.dashboard.openPlanner}</Link>
-          </Card>
+          </Section>
 
-          <Card as="section" aria-labelledby="sec-saved" className="p-5">
+          <Section as="section" aria-labelledby="sec-saved" className="p-5">
             <div className="flex items-center justify-between">
               <h2 id="sec-saved" className="font-semibold">{pr.savedItems}</h2>
               {saved.length > 0 && <Link href="/salvos" className="text-sm font-medium text-primary hover:underline">{t.common.seeAll}</Link>}
             </div>
             {saved.length === 0 ? <EmptyState className="mt-3 py-6" title={t.saved.emptyTitle} text={t.saved.emptyText} /> : <SavedList items={saved} limit={5} />}
-          </Card>
+          </Section>
 
-          <Card as="section" className="p-5"><LanguageSwitcher variant="full" /></Card>
+          <Section as="section" className="p-5"><LanguageSwitcher variant="full" /></Section>
 
-          <Card as="section" aria-labelledby="sec-data" className="p-5">
+          <Section as="section" aria-labelledby="sec-data" className="p-5">
             <h2 id="sec-data" className="font-semibold">{pr.dataTitle}</h2>
             <p className="mt-1 text-sm text-muted">{pr.dataText}</p>
             <div className="mt-4 flex flex-col gap-2">
               <Button variant="outline" onClick={exportData}><Download className="h-4 w-4" aria-hidden />{pr.export}</Button>
               <Button variant="ghost" className="text-danger hover:bg-danger-soft" onClick={() => setConfirmReset(true)}><Trash2 className="h-4 w-4" aria-hidden />{pr.resetData}</Button>
             </div>
-          </Card>
+          </Section>
         </aside>
       </div>
 

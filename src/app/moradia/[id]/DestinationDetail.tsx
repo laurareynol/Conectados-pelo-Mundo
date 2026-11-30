@@ -1,14 +1,14 @@
 "use client";
 
-import { ArrowLeft, CircleMinus, CirclePlus, Clock, Coins, Languages, Laptop, ListPlus, ShieldCheck, Wifi } from "lucide-react";
+import { ArrowLeft, CircleMinus, CirclePlus, Clock, Coins, Languages, Laptop, ListPlus, Wifi } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { DestinationArt } from "@/components/features/DestinationArt";
+import { DestinationPhoto } from "@/components/features/DestinationPhoto";
 import { ConnectivityMeter } from "@/components/features/DestinationCard";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { Field, Input, Textarea } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { SaveButton } from "@/components/ui/SaveButton";
@@ -62,20 +62,13 @@ function Content({ d }: { d: Destination }) {
   const stats = [
     { icon: Coins, label: hs.monthlyCost, value: `${formatMoney(d.monthlyCost.min, "BRL")} – ${formatMoney(d.monthlyCost.max, "BRL")}`, hint: hs.monthlyCostHint },
     { icon: Wifi, label: hs.connectivity, value: <ConnectivityMeter value={d.connectivity} />, hint: hs.connectivityHint },
-    {
-      icon: ShieldCheck, label: hs.safetyIndex,
-      value: <span className="flex gap-1" role="img" aria-label={`${d.safety}/5`}>{[1, 2, 3, 4, 5].map((n) => <span key={n} className={cn("h-2 w-4 rounded-full", n <= d.safety ? "bg-success" : "bg-surface-2")} />)}</span>,
-      hint: t.common.illustrative,
-    },
     { icon: Clock, label: hs.timezone, value: d.timezone },
     { icon: Languages, label: hs.languages, value: d.languages.map((x) => t.labels.lang[x]).join(", ") },
   ];
 
   return (
     <>
-      <div className="relative mt-6 overflow-hidden rounded-2xl border border-border">
-        <DestinationArt palette={d.palette} seed={d.id} className="h-36 sm:h-48" />
-      </div>
+      <DestinationPhoto destination={d} width={1600} priority className="mt-6 h-56 w-full rounded-2xl sm:h-80" sizes="(min-width: 1240px) 1200px, 100vw" />
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <Badge tone="accent">{t.common.demoData}</Badge>
@@ -99,7 +92,7 @@ function Content({ d }: { d: Destination }) {
 
       <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {stats.map(({ icon: Icon, label, value, hint }) => (
-          <div key={label} className="rounded-2xl border border-border bg-surface p-4">
+          <div key={label} className="rounded-xl border border-border bg-surface p-4">
             <dt className="flex items-center gap-1.5 text-xs font-medium text-muted"><Icon className="h-3.5 w-3.5" aria-hidden />{label}</dt>
             <dd className="mt-2 text-sm font-semibold">{value}</dd>
             {hint && <dd className="mt-1 text-[11px] text-muted">{hint}</dd>}
@@ -111,7 +104,7 @@ function Content({ d }: { d: Destination }) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-4">
-          <Card as="section" aria-labelledby="ov" className="p-5">
+          <Section as="section" aria-labelledby="ov" className="p-5">
             <h2 id="ov" className="font-semibold">{hs.overview}</h2>
             <p className="mt-2 leading-relaxed text-muted">{l(d.summary)}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -124,9 +117,9 @@ function Content({ d }: { d: Destination }) {
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{d.considerations.map((x, i) => <li key={i}>{l(x)}</li>)}</ul>
               </div>
             </div>
-          </Card>
+          </Section>
 
-          <Card as="section" aria-labelledby="cm" className="p-5">
+          <Section as="section" aria-labelledby="cm" className="p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="cm" className="font-semibold">{hs.community}</h2>
               <span className="text-xs text-muted">{hs.communityNote}</span>
@@ -147,7 +140,7 @@ function Content({ d }: { d: Destination }) {
                     <li key={c.id} className="flex gap-3">
                       <Avatar name={a.name} color={a.color} src={a.avatar} size="sm" />
                       <div className="min-w-0">
-                        <p className="text-xs"><span className="font-semibold">{a.name}</span> <span className="text-muted" suppressHydrationWarning>· {formatRelative(c.createdAt)} · {t.labels.lang[c.lang]}</span></p>
+                        <p className="text-xs"><span className="font-semibold">{a.name}</span> <span className="text-muted" suppressHydrationWarning>{formatRelative(c.createdAt)} ({t.labels.lang[c.lang]})</span></p>
                         <p className="mt-0.5 text-sm" lang={c.lang}>{c.text}</p>
                       </div>
                     </li>
@@ -155,12 +148,12 @@ function Content({ d }: { d: Destination }) {
                 })}
               </ul>
             )}
-          </Card>
+          </Section>
         </div>
 
         <aside className="space-y-4">
           <BudgetCard d={d} />
-          <Card className="p-5">
+          <Section className="p-5">
             <h2 className="font-semibold">{hs.housingTypes}</h2>
             <div className="mt-3 flex flex-wrap gap-1.5">{d.housing.map((h) => <Badge key={h}>{t.labels.housingType[h]}</Badge>)}</div>
             <h2 className="mt-5 font-semibold">{hs.coworkings}</h2>
@@ -173,17 +166,17 @@ function Content({ d }: { d: Destination }) {
                 </li>
               ))}
             </ul>
-          </Card>
+          </Section>
           <Notice tone="safety" title={hs.beforeDeciding}>{hs.beforeDecidingText}</Notice>
           {related.length > 0 && (
-            <Card className="p-5">
+            <Section className="p-5">
               <h2 className="font-semibold">{hs.relatedPosts}</h2>
               <ul className="mt-2 divide-y divide-border">
                 {related.map((p) => (
                   <li key={p.id}><Link href={`/comunidade?post=${p.id}`} className="block py-2.5 text-sm font-medium hover:underline" lang={p.lang}>{p.title}</Link></li>
                 ))}
               </ul>
-            </Card>
+            </Section>
           )}
         </aside>
       </div>
@@ -203,7 +196,7 @@ function BudgetCard({ d }: { d: Destination }) {
   const balance = inc - avg;
   const reserve = avg * m;
   return (
-    <Card as="section" aria-labelledby="budget-t" className="p-5">
+    <Section as="section" aria-labelledby="budget-t" className="p-5">
       <h2 id="budget-t" className="flex items-center gap-2 font-semibold"><Coins className="h-4 w-4 text-primary" aria-hidden />{b.title}</h2>
       <p className="mt-1 text-xs text-muted">{b.text}</p>
       <div className="mt-3 grid grid-cols-2 gap-3">
@@ -219,6 +212,6 @@ function BudgetCard({ d }: { d: Destination }) {
       </dl>
       {inc > 0 && <p className={cn("mt-3 rounded-xl p-3 text-xs", balance < 0 ? "bg-danger-soft" : "bg-success-soft")}>{balance < 0 ? b.negative : b.positive}</p>}
       <p className="mt-3 text-[11px] text-muted">{b.disclaimer}</p>
-    </Card>
+    </Section>
   );
 }

@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PostCard } from "@/components/features/PostCard";
 import { Avatar } from "@/components/ui/Avatar";
+import { userAvatar } from "@/data/photos";
 import { Badge } from "@/components/ui/Badge";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/States";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -35,9 +36,9 @@ export function PersonProfile({ id }: { id: string }) {
         const posts = feed.filter((p) => p.authorId === u.id);
         return (
           <>
-            <Card className="mt-6 p-6">
+            <Section className="mt-6 p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <Avatar name={u.name} color={u.color} size="xl" />
+                <Avatar name={u.name} color={u.color} src={userAvatar(u.id, 320)} size="xl" />
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-2xl font-bold">{u.name}</h1>
@@ -61,7 +62,7 @@ export function PersonProfile({ id }: { id: string }) {
                   <Notice tone="info">{pp.messagesOff}</Notice>
                 )}
               </div>
-            </Card>
+            </Section>
             <section aria-labelledby="pp-posts" className="mt-8">
               <h2 id="pp-posts" className="mb-3 text-lg font-semibold">{pp.posts}</h2>
               {posts.length === 0 ? <EmptyState title={pp.noPosts} /> : <div className="space-y-4">{posts.map((p) => <PostCard key={p.id} post={p} />)}</div>}

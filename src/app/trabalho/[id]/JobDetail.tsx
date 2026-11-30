@@ -5,7 +5,7 @@ import Link from "next/link";
 import { JobCard, useSalary, VerifiedBadge } from "@/components/features/JobCard";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass, LinkButton } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/States";
@@ -60,7 +60,7 @@ export function JobDetail({ id }: { id: string }) {
               <p className="mt-1 text-sm text-muted">{fmt(w.posted, { date: formatDate(job.postedAt) })}</p>
               <p className="mt-1 text-sm text-muted"><span className="font-medium text-fg">{w.sourceLabel}</span> {job.verified ? w.sourceVerified : w.sourceUnverified}</p>
 
-              <Card as="section" aria-labelledby="about" className="mt-6 p-5">
+              <Section as="section" aria-labelledby="about" className="mt-6 p-5">
                 <h2 id="about" className="font-semibold">{w.about}</h2>
                 <p className="mt-2 leading-relaxed text-muted">{l(job.description)}</p>
                 <h3 className="mt-5 font-semibold">{w.requirements}</h3>
@@ -69,7 +69,7 @@ export function JobDetail({ id }: { id: string }) {
                     <li key={i} className="flex gap-2 text-sm"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{l(r)}</li>
                   ))}
                 </ul>
-              </Card>
+              </Section>
 
               <Notice tone="safety" title={w.safetyTitle} className="mt-4" action={<Link href="/seguranca#vagas-suspeitas" className="text-sm font-semibold text-primary hover:underline">{w.safetyLink}</Link>}>
                 {w.safetyText}
@@ -84,7 +84,7 @@ export function JobDetail({ id }: { id: string }) {
             </div>
 
             <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-              <Card className="p-5">
+              <Section className="p-5">
                 <h2 className="font-semibold">{w.details}</h2>
                 <dl className="mt-3 divide-y divide-border text-sm">
                   {details.map(([k, v]) => (
@@ -96,7 +96,7 @@ export function JobDetail({ id }: { id: string }) {
                 </a>
                 <p className="mt-2 flex gap-1.5 text-xs text-muted"><ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden />{w.applyNote}</p>
                 <div className="mt-3"><SaveButton type="job" id={job.id} label={title} withText className="w-full justify-center" /></div>
-              </Card>
+              </Section>
             </aside>
           </div>
         );

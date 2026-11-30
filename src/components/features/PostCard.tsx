@@ -11,12 +11,13 @@ import { Textarea } from "@/components/ui/Field";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useToast } from "@/components/ui/Toast";
 import { getDestination } from "@/data/destinations";
+import { topicForCategory } from "@/data/topics";
 import { useI18n } from "@/i18n/I18nProvider";
 import { resolveAuthor, type FeedPost } from "@/lib/community";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/store/AppStore";
 
-export function PostCard({ post, defaultOpen = false, highlight = false }: { post: FeedPost; defaultOpen?: boolean; highlight?: boolean }) {
+export function PostCard({ post, defaultOpen = false, highlight = false, showTopic = true }: { post: FeedPost; defaultOpen?: boolean; highlight?: boolean; showTopic?: boolean }) {
   const { t, l, fmt, formatRelative, locale } = useI18n();
   const { state, toggleLike, reportPost, removePost, addPostComment } = useStore();
   const toast = useToast();
@@ -29,6 +30,7 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
   const author = resolveAuthor(post.authorId, state.profile, t.common.you);
   const destination = post.destinationId ? getDestination(post.destinationId) : undefined;
   const commentsId = `comments-${post.id}`;
+  const topic = topicForCategory(post.category);
 
   const submitComment = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +41,7 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
   };
 
   return (
-    <article id={`post-${post.id}`} className={cn("scroll-mt-24 rounded-2xl border bg-surface p-5 shadow-card", highlight ? "border-primary ring-2 ring-primary/20" : "border-border")}>
+    <article id={`post-${post.id}`} className={cn("scroll-mt-24 border-b border-border py-6 first:pt-2", highlight && "-mx-4 rounded-xl bg-primary-soft/50 px-4")}>
       <header className="flex items-start gap-3">
         <Avatar name={author.name} color={author.color} src={author.avatar} />
         <div className="min-w-0 flex-1">
@@ -58,30 +60,31 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
         <SaveButton type="post" id={post.id} label={post.title} />
       </header>
 
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        <Badge>{t.labels.postType[post.type]}</Badge>
-        <Badge>{t.labels.postCategory[post.category]}</Badge>
+      <h3 className="mt-3 font-display text-lg font-bold leading-snug" lang={post.lang}>{post.title}</h3>
+      <p className="mt-1.5 whitespace-pre-line leading-relaxed text-fg/80" lang={post.lang}>{post.body}</p>
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+        <span>{t.labels.postType[post.type]}</span>
+        {showTopic && topic && (
+          <Link href={`/comunidade/${topic.slug}`} className="font-medium text-primary underline-offset-4 hover:underline">{t.labels.postCategory[post.category]}</Link>
+        )}
         {destination && (
-          <Link href={`/moradia/${destination.id}`} className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs font-medium hover:bg-surface-2">
-            <MapPin className="h-3 w-3" aria-hidden />{l(destination.city)}
+          <Link href={`/moradia/${destination.id}`} className="inline-flex items-center gap-1 underline-offset-4 hover:text-fg hover:underline">
+            <MapPin className="h-3.5 w-3.5" aria-hidden />{l(destination.city)}
           </Link>
         )}
         {post.pendingReview && <Badge tone="warning"><ShieldAlert className="h-3 w-3" aria-hidden />{c.pendingReview}</Badge>}
-      </div>
+      </p>
 
-      <h3 className="mt-3 text-base font-semibold leading-snug" lang={post.lang}>{post.title}</h3>
-      <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-muted" lang={post.lang}>{post.body}</p>
-
-      <footer className="mt-4 flex flex-wrap items-center gap-1 border-t border-border pt-3">
+      <footer className="-ml-3 mt-2 flex flex-wrap items-center gap-1">
         <Button
           variant="ghost"
           size="sm"
           aria-pressed={post.liked}
           onClick={() => toggleLike(post.id)}
           className={cn(post.liked && "text-accent")}
-          aria-label={`${post.liked ? t.common.liked : t.common.like} · ${fmt(c.likesCount, { n: post.likeCount })}`}
+          aria-label={`${post.liked ? t.common.liked : t.common.like}, ${fmt(c.likesCount, { n: post.likeCount })}`}
         >
-          <Heart className={cn("h-4 w-4", post.liked && "fill-current")} aria-hidden />
+          <Heart key={String(post.liked)} className={cn("h-4 w-4", post.liked && "animate-pop fill-current")} aria-hidden />
           <span className="tabular-nums">{post.likeCount}</span>
         </Button>
         <Button variant="ghost" size="sm" aria-expanded={open} aria-controls={commentsId} onClick={() => setOpen(!open)}>
@@ -102,15 +105,15 @@ export function PostCard({ post, defaultOpen = false, highlight = false }: { pos
       </footer>
 
       {open && (
-        <section id={commentsId} aria-label={c.showComments} className="mt-3 space-y-3">
+        <section id={commentsId} aria-label={c.showComments} className="ml-4 mt-3 space-y-4 border-l-2 border-border pl-4">
           {post.comments.length === 0 && <p className="text-sm text-muted">{c.noComments}</p>}
           {post.comments.map((cm) => {
             const a = resolveAuthor(cm.authorId, state.profile, t.common.you);
             return (
               <div key={cm.id} className="flex gap-2.5">
                 <Avatar name={a.name} color={a.color} src={a.avatar} size="sm" />
-                <div className="min-w-0 flex-1 rounded-xl bg-surface-2 px-3 py-2">
-                  <p className="text-xs"><span className="font-semibold">{a.name}</span> <span className="text-muted" suppressHydrationWarning>· {formatRelative(cm.createdAt)} · {t.labels.lang[cm.lang]}</span></p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs"><span className="font-semibold">{a.name}</span> <span className="text-muted" suppressHydrationWarning>{formatRelative(cm.createdAt)} ({t.labels.lang[cm.lang]})</span></p>
                   <p className="mt-0.5 text-sm" lang={cm.lang}>{cm.text}</p>
                 </div>
               </div>

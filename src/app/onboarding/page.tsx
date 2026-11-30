@@ -1,6 +1,8 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Briefcase, Compass, Globe2, Wifi } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { Nana } from "@/components/brand/Nana";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -37,6 +39,7 @@ export default function OnboardingPage() {
   const o = t.onboarding;
 
   const [step, setStep] = useState(0);
+  const [dir, setDir] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [draft, setDraft] = useState<Partial<Draft>>({ regions: [], concerns: [], destination: "" });
@@ -69,7 +72,7 @@ export default function OnboardingPage() {
   const next = () => {
     const err = validate();
     if (err) { setError(err); return; }
-    if (step < TOTAL - 1) { setStep(step + 1); return; }
+    if (step < TOTAL - 1) { setDir(1); setStep(step + 1); return; }
     finish();
   };
 
@@ -99,11 +102,16 @@ export default function OnboardingPage() {
   if (done) {
     return (
       <div className="container max-w-2xl py-12 sm:py-16">
-        <Card className="p-6 text-center sm:p-10">
-          <h1 className="text-2xl font-bold">{fmt(o.resultTitle, { name: draft.name ?? "" })}</h1>
+        <Card className="flex flex-col items-center p-6 text-center sm:p-10">
+          <Nana pose="acenando" className="mb-4 h-28 w-28" />
+          <h1 className="text-title-2">{fmt(o.resultTitle, { name: draft.name ?? "" })}</h1>
           <p className="mt-2 text-muted">{o.resultText}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {(draft.concerns ?? []).map((c) => <span key={c} className="rounded-md bg-surface-2 px-2.5 py-1 text-sm">{t.labels.concern[c]}</span>)}
+            {(draft.concerns ?? []).map((c, i) => (
+              <motion.span key={c} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.06 }} className="rounded-sm border border-border bg-surface-2 px-2.5 py-1 text-sm">
+                {t.labels.concern[c]}
+              </motion.span>
+            ))}
           </div>
           <Button size="lg" className="mt-8" onClick={() => router.push("/painel")}>{o.resultCta}</Button>
         </Card>
@@ -115,8 +123,13 @@ export default function OnboardingPage() {
 
   return (
     <div className="container max-w-2xl py-10 sm:py-14">
-      <p className="text-sm font-medium text-primary">{o.title}</p>
-      <p className="mt-1 text-sm text-muted">{o.subtitle}</p>
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-lg font-bold text-primary">{o.title}</h1>
+          <p className="mt-1 text-sm text-muted">{o.subtitle}</p>
+        </div>
+        <Nana pose="acenando" className="h-20 w-20 shrink-0" />
+      </div>
       <div className="mt-6 flex items-center gap-3">
         <Progress value={((step + 1) / TOTAL) * 100} label={fmt(o.stepOf, { current: step + 1, total: TOTAL })} />
         <span className="shrink-0 text-xs font-medium text-muted">{fmt(o.stepOf, { current: step + 1, total: TOTAL })}</span>
@@ -127,7 +140,20 @@ export default function OnboardingPage() {
         onSubmit={(e) => { e.preventDefault(); next(); }}
         noValidate
       >
-        <fieldset key={step} className="animate-fade-in">
+        <AnimatePresence mode="wait" initial={false} custom={dir}>
+        <motion.fieldset
+          key={step}
+          custom={dir}
+          variants={{
+            enter: (d: number) => ({ opacity: 0, x: d * 40 }),
+            center: { opacity: 1, x: 0 },
+            exit: (d: number) => ({ opacity: 0, x: d * -40 }),
+          }}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.22, ease: "easeOut" }}
+        >
           <legend className="font-display text-2xl font-bold sm:text-[1.7rem]">{questions[step]}</legend>
           {step === 6 && <p className="mt-1 text-sm text-muted">{o.concernsHint}</p>}
 
@@ -196,10 +222,11 @@ export default function OnboardingPage() {
 
             {step !== 0 && error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
           </div>
-        </fieldset>
+        </motion.fieldset>
+        </AnimatePresence>
 
         <div className="mt-8 flex items-center justify-between gap-3">
-          <Button variant="ghost" onClick={() => { setError(null); setStep(Math.max(0, step - 1)); }} disabled={step === 0}>
+          <Button variant="ghost" onClick={() => { setError(null); setDir(-1); setStep(Math.max(0, step - 1)); }} disabled={step === 0}>
             <ArrowLeft className="h-4 w-4" aria-hidden />{t.common.previous}
           </Button>
           <Button type="submit" size="lg">

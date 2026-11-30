@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
+import { userAvatar } from "@/data/photos";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Field";
@@ -47,7 +48,7 @@ function ConversationsInner() {
     <div className="container pb-6">
       <PillarNav pillar="community" className={cn(selected && "hidden lg:flex")} />
       <PageHeader title={m.title} subtitle={m.subtitle} className={cn(selected && "hidden lg:flex")} />
-      <div className={cn("grid overflow-hidden rounded-2xl border border-border bg-surface shadow-card lg:h-[calc(100vh-15rem)] lg:min-h-[520px] lg:grid-cols-[320px_1fr]", selected && "mt-4 lg:mt-0")}>
+      <div className={cn("grid overflow-hidden rounded-xl border border-border bg-surface shadow-card lg:h-[calc(100vh-15rem)] lg:min-h-[520px] lg:grid-cols-[320px_1fr]", selected && "mt-4 lg:mt-0")}>
         {/* Lista */}
         <aside className={cn("flex min-h-0 flex-col border-border lg:border-r", selected && "hidden lg:flex")} aria-label={m.title}>
           <div className="border-b border-border p-3">
@@ -77,7 +78,7 @@ function ConversationsInner() {
                         aria-current={active ? "true" : undefined}
                         className={cn("flex items-center gap-3 border-b border-border/60 px-4 py-3 hover:bg-surface-2", active && "bg-primary-soft hover:bg-primary-soft")}
                       >
-                        <Avatar name={u?.name ?? "?"} color={u?.color} />
+                        <Avatar name={u?.name ?? "?"} color={u?.color} src={userAvatar(u?.id)} />
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-2">
                             <span className="truncate text-sm font-semibold">{u?.name}</span>
@@ -134,7 +135,7 @@ function ChatPane({ conversation, onBack }: { conversation: Conversation; onBack
     <>
       <header className="flex items-center gap-3 border-b border-border px-4 py-3">
         <button type="button" onClick={onBack} className="rounded-lg p-1.5 hover:bg-surface-2 lg:hidden" aria-label={m.back}><ArrowLeft className="h-5 w-5" /></button>
-        <Avatar name={user.name} color={user.color} />
+        <Avatar name={user.name} color={user.color} src={userAvatar(user.id)} />
         <div className="min-w-0 flex-1">
           <Link href={`/pessoas/${user.id}`} className="font-semibold hover:underline">{user.name}</Link>
           <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted">
@@ -157,7 +158,7 @@ function ChatPane({ conversation, onBack }: { conversation: Conversation; onBack
           return (
             <div key={msg.id}>
               {showDate && (
-                <p className="mb-3 text-center text-[11px] font-medium uppercase tracking-wide text-muted" suppressHydrationWarning>
+                <p className="mb-3 text-center text-xs font-medium text-muted" suppressHydrationWarning>
                   {formatDate(msg.createdAt, { day: "2-digit", month: "long" })}
                 </p>
               )}
@@ -221,7 +222,7 @@ function MessageBubble({ message, mine }: { message: ChatMessage; mine: boolean 
         <p className="whitespace-pre-line" lang={message.lang}>{message.text}</p>
         <p className={cn("mt-1 flex items-center gap-1.5 text-[10px]", mine ? "text-primary-fg/75" : "text-muted")} suppressHydrationWarning>
           <span className="rounded border border-current px-1 font-semibold uppercase">{message.lang}</span>
-          {fmt(m.writesIn, { lang: t.labels.lang[message.lang] })} · {formatDate(message.createdAt, { hour: "2-digit", minute: "2-digit" })}
+          {fmt(m.writesIn, { lang: t.labels.lang[message.lang] })}, {formatDate(message.createdAt, { hour: "2-digit", minute: "2-digit" })}
         </p>
       </div>
 
@@ -237,7 +238,7 @@ function MessageBubble({ message, mine }: { message: ChatMessage; mine: boolean 
             <p className="text-xs text-muted">{m.translating}</p>
           ) : result?.status === "ok" ? (
             <>
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-sky">{fmt(m.translationLabel, { lang: t.labels.lang[locale] })}</p>
+              <p className="text-xs font-semibold text-sky">{fmt(m.translationLabel, { lang: t.labels.lang[locale] })}</p>
               <p className="mt-0.5" lang={localeMeta[locale].htmlLang}>{result.text}</p>
               <p className="mt-1 text-[10px] text-muted">{m.original}: {t.labels.lang[message.lang]}</p>
             </>

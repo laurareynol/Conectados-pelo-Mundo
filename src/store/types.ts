@@ -68,5 +68,6 @@ export interface AppState {
   messages: Record<string, ChatMessage[]>;
   newConversations: Conversation[];
   reports: ReportRecord[];
-  prefs: { bannerDismissed: boolean; welcomePending: boolean };
+  /** signedIn: sessão de demonstração (entrar/sair), guardada só neste navegador. */
+  prefs: { bannerDismissed: boolean; welcomePending: boolean; signedIn: boolean };
 }

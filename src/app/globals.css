@@ -5,50 +5,53 @@
 /* Tokens do sistema visual — valores em RGB para permitir opacidade no Tailwind */
 @layer base {
   :root {
-    --bg: 247 246 242;
-    --surface: 255 255 255;
-    --surface-2: 240 239 233;
-    --border: 224 221 212;
-    --fg: 16 38 40;
-    --muted: 72 92 94;
+    /* Manual de marca, p. 08: Areia (fundo), Linho (superfície), Tinta (texto),
+       Petróleo (marca), Terracota (um destaque por tela), Azul (apoio). */
+    --bg: 250 246 241;
+    --surface: 255 253 250;
+    --surface-2: 239 232 222;
+    --border: 225 215 201;
+    --fg: 22 58 61;
+    --muted: 72 96 97;
     --primary: 14 94 99;
-    --primary-fg: 255 255 255;
-    --primary-soft: 222 238 236;
+    --primary-fg: 250 246 241;
+    --primary-soft: 219 234 230;
     --accent: 190 84 54;
     --accent-fg: 255 255 255;
-    --accent-soft: 250 232 223;
+    --accent-soft: 246 228 218;
     --sky: 56 88 165;
-    --sky-soft: 226 233 248;
-    --success: 21 122 74;
-    --success-soft: 222 243 232;
-    --warning: 146 88 6;
-    --warning-soft: 252 241 214;
-    --danger: 184 38 48;
-    --danger-soft: 252 226 227;
+    --sky-soft: 225 231 245;
+    --success: 30 112 74;
+    --success-soft: 221 239 226;
+    --warning: 140 86 10;
+    --warning-soft: 248 236 207;
+    --danger: 178 42 46;
+    --danger-soft: 249 225 222;
     color-scheme: light;
   }
 
   .dark {
-    --bg: 11 22 23;
-    --surface: 17 31 32;
-    --surface-2: 25 42 43;
-    --border: 42 62 63;
-    --fg: 230 238 237;
-    --muted: 160 178 177;
-    --primary: 98 199 192;
-    --primary-fg: 6 30 32;
-    --primary-soft: 20 54 56;
-    --accent: 241 148 116;
-    --accent-fg: 42 16 8;
-    --accent-soft: 68 34 25;
-    --sky: 145 172 236;
-    --sky-soft: 31 41 68;
-    --success: 96 204 146;
-    --success-soft: 19 50 36;
-    --warning: 236 184 86;
-    --warning-soft: 58 44 14;
-    --danger: 246 126 131;
-    --danger-soft: 68 24 29;
+    /* Escuro derivado da Tinta e do Petróleo, com Areia como texto. */
+    --bg: 13 33 35;
+    --surface: 19 45 48;
+    --surface-2: 26 57 60;
+    --border: 44 78 80;
+    --fg: 250 246 241;
+    --muted: 180 197 194;
+    --primary: 112 197 190;
+    --primary-fg: 10 36 38;
+    --primary-soft: 22 64 66;
+    --accent: 238 144 112;
+    --accent-fg: 40 16 8;
+    --accent-soft: 70 38 28;
+    --sky: 152 176 236;
+    --sky-soft: 32 45 74;
+    --success: 110 204 152;
+    --success-soft: 20 52 40;
+    --warning: 236 186 92;
+    --warning-soft: 60 46 16;
+    --danger: 245 132 128;
+    --danger-soft: 72 28 30;
     color-scheme: dark;
   }
 
@@ -62,10 +65,14 @@
     font-feature-settings: "cv11", "ss01";
   }
 
+  /* Evita palavra sozinha na última linha: títulos equilibrados, textos com quebra "pretty". */
+  p, li, dd, dt, blockquote, figcaption, legend, label, td, th {
+    text-wrap: pretty;
+  }
+
   h1, h2, h3, h4 {
-    @apply font-display;
-    letter-spacing: -0.01em;
-    word-spacing: 0.06em;
+    @apply font-display text-balance;
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {

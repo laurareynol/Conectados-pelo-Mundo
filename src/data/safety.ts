@@ -206,6 +206,11 @@ export const legalDocs: Record<"terms" | "privacy", LegalDoc> = {
             en: "In this version, profile, planning, saved items, posts and messages are stored only in your browser (localStorage).",
             es: "En esta versión, los datos de perfil, planificación, guardados, publicaciones y mensajes se almacenan solo en tu navegador (localStorage).",
           },
+          {
+            pt: "Fotos e animações de demonstração são carregadas de serviços externos (Unsplash e GIPHY), que podem registrar o acesso como qualquer site. Nenhum dado que você digita é enviado a eles.",
+            en: "Demo photos and animations load from external services (Unsplash and GIPHY), which may log the request like any website. Nothing you type is sent to them.",
+            es: "Las fotos y animaciones de demostración se cargan desde servicios externos (Unsplash y GIPHY), que pueden registrar el acceso como cualquier sitio. Nada de lo que escribes se les envía.",
+          },
         ],
       },
       {

@@ -25,3 +25,16 @@ export const secondaryNav = (t: Dictionary) => [
 
 export const isActive = (pathname: string, href: string, match: string[] = []) =>
   [href, ...match].some((h) => pathname === h || pathname.startsWith(`${h}/`));
+
+/**
+ * Navegação de quem ainda não entrou: apresenta o produto e leva às partes abertas
+ * (planejador local, vagas, destinos, comunidade e segurança).
+ */
+export const publicNav = (t: Dictionary) => [
+  { href: "/#como-funciona", label: t.auth.howItWorks, match: [] as string[] },
+  { href: "/planejador", label: t.nav.planner, match: [] as string[] },
+  { href: "/trabalho", label: t.nav.work, match: [] as string[] },
+  { href: "/moradia", label: t.nav.housing, match: [] as string[] },
+  { href: "/comunidade", label: t.nav.community, match: ["/pessoas"] },
+  { href: "/seguranca", label: t.nav.safety, match: [] as string[] },
+];

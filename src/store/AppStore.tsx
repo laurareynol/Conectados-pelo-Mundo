@@ -22,7 +22,7 @@ export function createInitialState(): AppState {
     messages: {},
     newConversations: [],
     reports: [],
-    prefs: { bannerDismissed: false, welcomePending: false },
+    prefs: { bannerDismissed: false, welcomePending: false, signedIn: false },
   };
 }
 
@@ -30,6 +30,8 @@ interface Actions {
   setProfile: (p: UserProfile) => void;
   updateProfile: (patch: Partial<UserProfile>) => void;
   completeOnboarding: (p: UserProfile) => void;
+  signIn: () => void;
+  signOut: () => void;
   toggleTask: (id: string) => boolean;
   updateTask: (id: string, patch: Partial<PlannerTask>) => void;
   addTask: (title: string, category?: TaskCategory, priority?: Priority) => PlannerTask;
@@ -83,7 +85,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   // Carrega do localStorage após a montagem (evita divergência entre servidor e cliente).
   useEffect(() => {
     const stored = storage.get<Partial<AppState> | null>(STATE_KEY, null);
-    if (stored) setState({ ...createInitialState(), ...stored, planner: migratePlanner(stored.planner), prefs: { ...createInitialState().prefs, ...stored.prefs } });
+    if (stored) setState({ ...createInitialState(), ...stored, planner: migratePlanner(stored.planner), prefs: { ...createInitialState().prefs, signedIn: !!stored.profile, ...stored.prefs } });
     setHydrated(true);
   }, []);
 
@@ -96,7 +98,9 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const actions = useMemo<Actions>(() => ({
     setProfile: (p) => update((s) => ({ ...s, profile: p })),
     updateProfile: (patch) => update((s) => (s.profile ? { ...s, profile: { ...s.profile, ...patch } } : s)),
-    completeOnboarding: (p) => update((s) => ({ ...s, profile: p, prefs: { ...s.prefs, welcomePending: true } })),
+    completeOnboarding: (p) => update((s) => ({ ...s, profile: p, prefs: { ...s.prefs, welcomePending: true, signedIn: true } })),
+    signIn: () => update((s) => ({ ...s, prefs: { ...s.prefs, signedIn: !!s.profile } })),
+    signOut: () => update((s) => ({ ...s, prefs: { ...s.prefs, signedIn: false } })),
 
     toggleTask: (id) => {
       const task = stateRef.current.planner.find((t) => t.id === id);
@@ -204,4 +208,10 @@ export function usePlannerProgress() {
   const total = state.planner.length;
   const done = state.planner.filter((t) => t.done).length;
   return { total, done, percent: total ? Math.round((done / total) * 100) : 0 };
+}
+
+/** Sessão de demonstração: há perfil neste navegador e a pessoa está "dentro". */
+export function useSession() {
+  const { state, hydrated } = useStore();
+  return { hydrated, signedIn: hydrated && state.prefs.signedIn && !!state.profile, hasProfile: !!state.profile };
 }

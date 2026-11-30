@@ -106,9 +106,9 @@ export const conversations: Conversation[] = [
       },
       {
         id: "m3", from: "mei", lang: "en", createdAt: ago(4390),
-        text: "That's completely normal. Try booking a coliving for the first weeks — it makes the start much softer.",
+        text: "That's completely normal. Try booking a coliving for the first weeks. It makes the start much softer.",
         demoTranslations: {
-          pt: "Isso é completamente normal. Tente reservar um coliving nas primeiras semanas — deixa o começo bem mais leve.",
+          pt: "Isso é completamente normal. Tente reservar um coliving nas primeiras semanas. Deixa o começo bem mais leve.",
           es: "Es completamente normal. Intenta reservar un coliving las primeras semanas: hace que el comienzo sea mucho más suave.",
         },
       },

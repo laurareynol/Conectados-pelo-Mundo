@@ -8,7 +8,7 @@ export function ChoiceCard({ type, name, checked, onChange, title, text, icon }:
   return (
     <label
       className={cn(
-        "relative flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
+        "relative flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors duration-150 active:scale-[0.99] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary",
         checked ? "border-primary bg-primary-soft" : "border-border bg-surface hover:bg-surface-2",
       )}
     >

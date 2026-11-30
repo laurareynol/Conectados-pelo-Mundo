@@ -1,15 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { FilterSelect } from "@/components/features/FilterSelect";
 import { JobCard } from "@/components/features/JobCard";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Card, Section } from "@/components/ui/Card";
 import { Input, Select } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Nana } from "@/components/brand/Nana";
+import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { PillarNav } from "@/components/layout/PillarNav";
 import { CardSkeletonGrid, EmptyState, ErrorState } from "@/components/ui/States";
 import { monthlyUsd } from "@/data/jobs";
@@ -66,15 +69,26 @@ function WorkPageInner() {
     <div className="container pb-10">
       <PillarNav pillar="work" />
       <PageHeader title={w.title} subtitle={w.subtitle} />
-      <Notice tone="demo" title={t.common.demoData}>{w.demoNotice}</Notice>
 
-      <Card className="mt-4 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="font-semibold">{w.guideTitle}</h2>
-          <p className="text-sm text-muted">{w.guideText}</p>
-        </div>
-        <LinkButton href="/trabalho/guia" variant="outline">{w.guideCta}</LinkButton>
-      </Card>
+      <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+        {/* Aviso de segurança com a mascote, como no manual de marca */}
+        <section aria-labelledby="scam-title" className="flex items-center gap-5 rounded-xl bg-surface-2 p-5 sm:p-6">
+          <Nana pose="alerta" className="h-24 w-24 shrink-0 sm:h-28 sm:w-28" />
+          <div>
+            <h2 id="scam-title" className="text-xl font-bold">{w.scamTitle}</h2>
+            <p className="mt-1.5 text-sm leading-relaxed">{w.scamText}</p>
+            <Link href="/seguranca#vagas-suspeitas" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-primary underline-offset-4 hover:underline">{w.scamCta}</Link>
+          </div>
+        </section>
+        <Section className="flex flex-col justify-between gap-3 p-5 sm:p-6">
+          <div>
+            <h2 className="text-lg font-bold">{w.guideTitle}</h2>
+            <p className="mt-1 text-sm text-muted">{w.guideText}</p>
+          </div>
+          <LinkButton href="/trabalho/guia" variant="outline" className="self-start">{w.guideCta}</LinkButton>
+        </Section>
+      </div>
+      <Notice tone="demo" title={t.common.demoData} className="mt-4">{w.demoNotice}</Notice>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[280px_1fr]">
         <div>
@@ -87,7 +101,7 @@ function WorkPageInner() {
             role="search"
             aria-label={t.common.filters}
             onSubmit={(e) => e.preventDefault()}
-            className={cn("mt-3 space-y-3 rounded-2xl border border-border bg-surface p-4 lg:sticky lg:top-24 lg:mt-0 lg:block", !showFilters && "hidden")}
+            className={cn("mt-3 space-y-3 lg:sticky lg:top-24 lg:mt-0 lg:block", !showFilters && "hidden")}
           >
             <div>
               <label htmlFor="f-q" className="mb-1 block text-xs font-medium text-muted">{w.filters.keyword}</label>
@@ -121,7 +135,9 @@ function WorkPageInner() {
           {jobsState.status === "success" && (results.length === 0 ? (
             <EmptyState title={w.emptyTitle} text={w.emptyText} action={<Button variant="outline" onClick={() => setFilters(empty)}>{t.common.clearFilters}</Button>} />
           ) : (
-            <div className="grid gap-4 md:grid-cols-2">{results.map((j) => <JobCard key={j.id} job={j} />)}</div>
+            <Reveal key={`${sort}-${results.length}`} stagger={0.05} className="grid gap-4 md:grid-cols-2">
+              {results.map((j) => <RevealItem key={j.id} className="flex [&>*]:w-full"><JobCard job={j} /></RevealItem>)}
+            </Reveal>
           ))}
         </div>
       </div>

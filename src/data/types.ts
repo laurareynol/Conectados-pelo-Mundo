@@ -53,7 +53,6 @@ export interface Destination {
   timezone: string;
   monthlyCost: { min: number; max: number };
   connectivity: number;
-  safety: number; // 1–5, ilustrativo
   housing: HousingType[];
   coworkings: { name: string; note: Localized }[];
   summary: Localized;
@@ -81,7 +80,7 @@ export interface DemoUser {
   color: string;
 }
 
-export type PostCategory = "work" | "housing" | "planning" | "destinations" | "documents" | "community" | "safety" | "wellbeing";
+export type PostCategory = "planning" | "work" | "housing" | "destinations" | "documents" | "money" | "safety" | "wellbeing";
 export type PostType = "question" | "story";
 
 export interface PostComment {

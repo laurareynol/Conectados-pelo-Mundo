@@ -2,8 +2,7 @@
 
 import { Clock, Languages, Wifi } from "lucide-react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/Badge";
-import { DestinationArt } from "./DestinationArt";
+import { DestinationPhoto } from "./DestinationPhoto";
 import { SaveButton } from "@/components/ui/SaveButton";
 import type { Destination } from "@/data/types";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -24,17 +23,16 @@ export function DestinationCard({ destination: d }: { destination: Destination }
   const { t, l, formatMoney } = useI18n();
   const city = l(d.city);
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-colors duration-150 hover:border-primary">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-card transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift">
       <div className="relative">
-        <DestinationArt palette={d.palette} seed={d.id} />
-        <Badge className="absolute left-3 top-3 bg-surface">{t.common.demo}</Badge>
-        <div className="absolute right-2 top-2 z-10 rounded-xl bg-surface"><SaveButton type="destination" id={d.id} label={city} /></div>
+        <DestinationPhoto destination={d} zoom className="aspect-[16/10] w-full" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+        <div className="absolute right-2 top-2 z-10 rounded-lg bg-surface/95"><SaveButton type="destination" id={d.id} label={city} /></div>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-semibold">
+        <h3 className="text-xl font-bold">
           <Link href={`/moradia/${d.id}`} className="after:absolute after:inset-0 focus:outline-none">{city}</Link>
         </h3>
-        <p className="text-sm text-muted">{l(d.country)}</p>
+        <p className="text-sm text-muted">{l(d.country)} <span className="text-muted/80">({t.common.demo.toLowerCase()})</span></p>
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex items-center justify-between gap-2">
             <dt className="text-muted">{t.housing.monthlyCost}</dt>
@@ -53,9 +51,7 @@ export function DestinationCard({ destination: d }: { destination: Destination }
             <dd>{d.languages.map((x) => t.labels.lang[x]).join(", ")}</dd>
           </div>
         </dl>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {d.housing.map((h) => <Badge key={h}>{t.labels.housingType[h]}</Badge>)}
-        </div>
+        <p className="mt-4 border-t border-border pt-3 text-xs text-muted">{d.housing.map((h) => t.labels.housingType[h]).join(", ")}</p>
       </div>
     </article>
   );

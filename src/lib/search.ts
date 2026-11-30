@@ -43,7 +43,7 @@ export function globalSearch(query: string, ctx: { locale: Locale; t: Dictionary
   jobs.forEach((j) => {
     const title = pick(j.title, locale);
     if (match(title, j.company, pick(j.description, locale), t.labels.area[j.area], t.labels.contract[j.contract]))
-      results.push({ group: "jobs", id: j.id, title, subtitle: `${j.company} · ${t.labels.contract[j.contract]}`, href: `/trabalho/${j.id}` });
+      results.push({ group: "jobs", id: j.id, title, subtitle: `${j.company}, ${t.labels.contract[j.contract]}`, href: `/trabalho/${j.id}` });
   });
 
   destinations.forEach((d) => {

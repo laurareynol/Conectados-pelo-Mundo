@@ -8,7 +8,7 @@ Plataforma web para apoiar pessoas na transição para o nomadismo digital — e
 
 ## Requisitos
 
-- Node.js **18.18 ou superior** (testado com Node 22)
+- Node.js **20.9 ou superior** (testado com Node 22)
 - npm 9+
 
 ## Instalação e execução
@@ -31,22 +31,53 @@ Verificação de tipos:
 npm run typecheck
 ```
 
-As fontes (Inter e Plus Jakarta Sans) são instaladas via npm (`@fontsource-variable`), então a aplicação roda **sem acesso à internet** depois do `npm install`.
+As fontes (Inter e Plus Jakarta Sans) são instaladas via npm (`@fontsource-variable`). As fotos de placeholder vêm do CDN do Unsplash, então sem internet elas não carregam e o espaço fica com a cor de fundo.
+
+---
+
+## Deploy
+
+### Vercel (principal)
+
+1. Importe o repositório em [vercel.com/new](https://vercel.com/new). O framework (Next.js), o comando de build (`npm run build`) e a pasta de saída são detectados sozinhos; não é preciso `vercel.json`.
+2. Em **Settings → Environment Variables**, defina `NEXT_PUBLIC_DATA_SOURCE=local` (o valor padrão; veja `.env.example`). As variáveis de Supabase e de tradução só entram quando essas integrações existirem.
+3. Cada push na branch principal gera um deploy de produção, e cada pull request ganha uma URL de pré-visualização.
+
+Pela linha de comando:
+
+```bash
+npm i -g vercel
+vercel          # deploy de pré-visualização
+vercel --prod   # deploy de produção
+```
+
+Na Vercel o app roda como Next.js normal, com otimização de imagens (`next/image`) para as fotos do Unsplash.
+
+### GitHub Pages (site estático)
+
+Continua disponível. Com `PAGES_BASE_PATH` definido, o build gera a pasta `out/` com imagens sem otimização:
+
+```bash
+PAGES_BASE_PATH=/Conectados-pelo-Mundo npm run build:pages
+```
 
 ---
 
 ## Funcionalidades
 
+Navegação em dois momentos: visitante vê Como funciona, Planejar, Trabalho, Moradia, Comunidade e Segurança, com Entrar e Criar conta; quem entrou vê Meu painel no lugar de Como funciona, o menu do avatar e a barra inferior no celular.
+
 | Área | Rota | O que faz |
 |---|---|---|
 | Página inicial | `/` | Proposta, o que é nomadismo digital, pilares da plataforma, seção “não é uma vida perfeita”, como funciona, público, histórias fictícias e CTAs |
 | Onboarding | `/onboarding` | 7 etapas com validação: nome, momento, área, forma de trabalho, destino/regiões, prazo e preocupações. Gera a área inicial personalizada |
+| Entrar | `/entrar` | Login de demonstração (e-mail e senha só validados, nunca guardados). Abre a sessão se há conta neste navegador; senão oferece criar conta ou entrar com perfil de demonstração |
 | Painel | `/painel` | Saudação, progresso, checklist por área, próximas tarefas, sugestões por preocupação, vagas sugeridas, conteúdos recomendados e salvos |
 | Planejador | `/planejador` | 12 tarefas padrão + tarefas personalizadas, concluir/reabrir, prioridade, anotações com salvamento automático, filtros, exclusão, restauração e aviso jurídico |
-| Trabalho | `/trabalho`, `/trabalho/[id]` | 14 vagas fictícias com 7 filtros + palavra-chave, ordenação, selo “fonte verificada” apenas em vagas curadas da demonstração, detalhe com link de exemplo |
+| Trabalho | `/trabalho`, `/trabalho/[id]` | 16 vagas fictícias com 7 filtros + palavra-chave, ordenação, selo “fonte verificada” apenas em vagas curadas da demonstração, aviso de golpe com a Nana e detalhe com link de exemplo |
 | Guia de contratação | `/trabalho/guia` | CLT, PJ, freelancer, autônomo e contrato internacional com prós, pontos de atenção, comparativo e aviso de que não é aconselhamento jurídico |
-| Moradia | `/moradia`, `/moradia/[id]` | 9 tópicos (coliving, coworking, internet, segurança, custo…) e 8 destinos fictícios com filtros, custo estimado, índice ilustrativo de conectividade, coworkings, comentários e “adicionar ao planejador” |
-| Comunidade | `/comunidade`, `/pessoas/[id]` | Feed de perguntas e relatos, 7 categorias, filtros por idioma/categoria/destino, curtidas, comentários, salvos, denúncia, nova publicação com moderação simulada e perfis fictícios |
+| Moradia | `/moradia`, `/moradia/[id]` | 9 tópicos com foto (coliving, coworking, internet, segurança, custo…) e 16 destinos (9 no Brasil, primeiro, e 7 no exterior) com filtros, custo estimado, índice ilustrativo de conectividade, coworkings, comentários e “adicionar ao planejador” |
+| Comunidade | `/comunidade`, `/comunidade/[topico]`, `/pessoas/[id]` | 8 tópicos com página, capa animada (GIPHY) e combinados próprios; discussões recentes com filtros por tipo, idioma e destino; curtidas, comentários, salvos, denúncia, nova publicação com moderação simulada e perfis fictícios |
 | Conversas | `/conversas` | Lista e conversa individual, envio de mensagens, idioma de cada pessoa e botão “Traduzir mensagem” com demonstração transparente |
 | Perfil | `/perfil` | Foto (redimensionada e salva localmente) ou avatar, idiomas, área, forma de trabalho, experiência, destinos de interesse, disponibilidade para iniciantes, privacidade, progresso, salvos, exportação e exclusão de dados |
 | Salvos | `/salvos` | Vagas, destinos, publicações e guias salvos, com abas por tipo |
@@ -106,9 +137,13 @@ src/
 
 ### Sistema visual
 
-- Tokens de cor em CSS (`src/app/globals.css`) para tema claro e escuro, mapeados no Tailwind (`tailwind.config.ts`): petróleo (confiança, primária), terracota (conexão/calor humano, destaque) e azul (mobilidade/informação), sobre neutros quentes.
-- Tipografia: Plus Jakarta Sans (títulos) e Inter (texto).
-- Ilustrações de destinos são composições abstratas geradas a partir da paleta de cada cidade, evitando imagens clichê de viagem.
+- Segue o manual de marca. Cores em `src/app/globals.css`, mapeadas no Tailwind (`tailwind.config.ts`): Petróleo `#0E5E63` (marca), Terracota `#BE5436` (um destaque por tela), Azul `#3858A5` (links e informação), Areia `#FAF6F1` (fundo), Linho `#EFE8DE` (superfície) e Tinta `#163A3D` (texto). O tema escuro deriva da Tinta e do Petróleo.
+- Tipografia: Plus Jakarta Sans nos títulos e no logotipo, Inter nos textos, na escala do manual (`text-title-1` 40/48, `text-title-2` 28/36).
+- Símbolo e mascote: `src/components/brand/artwork.ts` guarda os vetores originais extraídos dos PDFs do manual (o gato que abraça o mundo e as seis poses da Nana). O símbolo não gira nem anima, como pede o manual.
+- Nana aparece uma vez por bloco, sempre com a pose do manual: acenando (cadastro, entrar e Comunidade), apontando (próximo passo no painel, no planejador e no Como funciona), comemorando (tarefa concluída e chamada final), alerta (Segurança, aviso de golpe e seção de realidade), atendimento (erro e página não encontrada) e dúvida (reservada para perguntas). Cauda, braços e acessórios são recortes do vetor original desenhados atrás do corpo e animados em volta do próprio pivô (`nanaRig.ts`).
+- Animações com [Motion](https://motion.dev) (`motion/react`): entrada das páginas, seções que aparecem ao rolar, cards que sobem no hover, check animado, barras de progresso e o gesto de cada pose da Nana. Tudo respeita `prefers-reduced-motion`.
+- Fotos reais de placeholder (licença Unsplash) em `src/data/photos.ts`, com crédito de cada uma. O componente `Photo` mostra a cor da paleta se a imagem não carregar.
+- UTMs: `UtmKeeper` guarda os parâmetros `utm_*` no `sessionStorage` durante a visita e os devolve à URL ao navegar entre páginas internas, sem sobrescrever parâmetros existentes.
 - Acessibilidade: HTML semântico, link “pular para o conteúdo”, foco visível, labels associados, `aria-live` para feedback, diálogos com foco preso e Esc, contraste AA nos dois temas e respeito a `prefers-reduced-motion`.
 
 ---
@@ -128,4 +163,5 @@ Para recomeçar do zero, use **Perfil → Apagar dados locais** (ou limpe o `loc
 
 - **Funciona de verdade (local):** navegação, onboarding, personalização, planejador, filtros, busca, salvos, curtidas, comentários, publicações, envio de mensagens, perfil com foto, privacidade, exportação/remoção de dados, idiomas, temas.
 - **Simulado:** conteúdo das vagas/destinos/perfis/conversas, selo de fonte verificada, moderação (regra local por palavras-chave e links), denúncias (protocolo gerado localmente), traduções de mensagens (pré-escritas), respostas de outras pessoas (não há respostas automáticas).
-- **Depende de integração futura:** contas e login, banco de dados compartilhado entre usuários, mensagens em tempo real, tradução automática, moderação humana, curadoria e verificação de vagas reais, dados atualizados de custo de vida e conectividade.
+- **Simulado também:** login (sessão de demonstração guardada só no navegador; painel, perfil e conversas pedem entrar).
+- **Depende de integração futura:** contas reais com autenticação, banco de dados compartilhado entre usuários, mensagens em tempo real, tradução automática, moderação humana, curadoria e verificação de vagas reais, dados atualizados de custo de vida e conectividade.

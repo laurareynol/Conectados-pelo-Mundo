@@ -1,22 +1,30 @@
 "use client";
 
 import {
-  ArrowRight, Briefcase, CheckCircle2, Circle, FileCheck2, Home, ListChecks,
-  MessagesSquare, Scale, ShieldCheck, Users, Wallet, Wifi,
+  ArrowRight, Check, FileCheck2, Home, ListChecks, Scale, ShieldCheck, Users, Wallet, Wifi,
 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { LinkButton } from "@/components/ui/Button";
+import { useState } from "react";
+import { Nana } from "@/components/brand/Nana";
+import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { Avatar } from "@/components/ui/Avatar";
-import { Card } from "@/components/ui/Card";
+import { LinkButton } from "@/components/ui/Button";
+import { Photo } from "@/components/ui/Photo";
 import { testimonials } from "@/data/content";
+import { photos, unsplash, userAvatar } from "@/data/photos";
 import { useI18n } from "@/i18n/I18nProvider";
-import { useStore } from "@/store/AppStore";
+import { cn } from "@/lib/utils";
+import { useSession } from "@/store/AppStore";
+
+/** Depoimentos fictícios → foto do perfil fictício correspondente. */
+const testimonialAvatar: Record<string, string> = { t1: "julia", t2: "diego", t3: "rafael" };
 
 export default function HomePage() {
   const { t, l } = useI18n();
-  const { state } = useStore();
+  const { signedIn } = useSession();
   const h = t.home;
-  const startHref = state.profile ? "/painel" : "/onboarding";
+  const startHref = signedIn ? "/painel" : "/onboarding";
 
   const dimensions = [
     { icon: ListChecks, ...h.dimensions.planning },
@@ -29,10 +37,10 @@ export default function HomePage() {
     { icon: ShieldCheck, ...h.dimensions.safety },
   ];
   const pillars = [
-    { icon: ListChecks, href: "/planejador", ...h.pillars.planning },
-    { icon: Briefcase, href: "/trabalho", ...h.pillars.work },
-    { icon: Home, href: "/moradia", ...h.pillars.housing },
-    { icon: MessagesSquare, href: "/comunidade", ...h.pillars.community },
+    { href: "/planejador", photo: photos.home.planning, ...h.pillars.planning },
+    { href: "/trabalho", photo: photos.housing.coworking, ...h.pillars.work },
+    { href: "/moradia", photo: photos.destinations.florianopolis, ...h.pillars.housing },
+    { href: "/comunidade", photo: photos.housing.community, ...h.pillars.community },
   ];
   const reality = [
     h.realityPoints.costs, h.realityPoints.mobility, h.realityPoints.visa,
@@ -41,166 +49,291 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="border-b border-border">
-        <div className="container grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-24">
-          <div>
-            <h1 className="text-[2.1rem] font-extrabold leading-[1.1] sm:text-5xl lg:text-[3.4rem]">{h.title}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{h.subtitle}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <LinkButton href={startHref} size="lg">{h.ctaPrimary}</LinkButton>
+      {/* HERO: texto à esquerda, foto real com o planejador interativo por cima */}
+      <section className="overflow-hidden">
+        <div className="container grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pb-24">
+          <Reveal stagger={0.08}>
+            <RevealItem as="div">
+              <h1 className="text-hero tracking-[-0.025em]">{h.title}</h1>
+            </RevealItem>
+            <RevealItem as="div">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{h.subtitle}</p>
+            </RevealItem>
+            <RevealItem as="div" className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <LinkButton href={startHref} size="lg" variant="accent" className="group">
+                {h.ctaPrimary}
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+              </LinkButton>
               <LinkButton href="/trabalho" size="lg" variant="outline">{h.ctaSecondary}</LinkButton>
-            </div>
-            <p className="mt-6 max-w-xl text-sm text-muted">{h.principles}</p>
-          </div>
-          <HeroPreview />
+            </RevealItem>
+            <RevealItem as="div">
+              <p className="mt-6 max-w-md text-sm text-muted">{h.principles}</p>
+            </RevealItem>
+          </Reveal>
+
+          <HeroVisual />
         </div>
       </section>
 
       {/* O QUE É */}
-      <section className="container py-16 sm:py-20" aria-labelledby="what-title">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 id="what-title" className="text-2xl font-bold sm:text-3xl">{h.whatTitle}</h2>
-            <p className="mt-4 leading-relaxed text-muted">{h.whatText1}</p>
-            <p className="mt-3 leading-relaxed text-muted">{h.whatText2}</p>
-            <p className="mt-4 text-sm font-medium">{h.dimensionsNote}</p>
-          </div>
-          <dl className="grid gap-x-8 sm:grid-cols-2">
+      <section className="border-t border-border" aria-labelledby="what-title">
+        <div className="container grid gap-12 py-20 lg:grid-cols-[1fr_1.4fr]">
+          <Reveal>
+            <h2 id="what-title" className="text-title-2 sm:text-title-1">{h.whatTitle}</h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted">{h.whatText1}</p>
+            <p className="mt-4 leading-relaxed text-muted">{h.whatText2}</p>
+            <p className="mt-6 text-sm font-medium">{h.dimensionsNote}</p>
+          </Reveal>
+          <Reveal as="div" stagger={0.05} className="grid gap-x-10 sm:grid-cols-2">
             {dimensions.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="border-t border-border py-4">
-                <dt className="flex items-center gap-2 text-sm font-semibold"><Icon className="h-4 w-4 text-primary" aria-hidden />{title}</dt>
-                <dd className="mt-1 text-sm text-muted">{text}</dd>
-              </div>
+              <RevealItem key={title} className="group border-t border-border py-5">
+                <p className="flex items-center gap-2 font-display font-bold">
+                  <Icon className="h-4 w-4 text-primary transition-transform duration-200 group-hover:scale-125" aria-hidden />
+                  {title}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+              </RevealItem>
             ))}
-          </dl>
+          </Reveal>
         </div>
       </section>
 
-      {/* PILARES */}
-      <section className="border-y border-border bg-surface" aria-labelledby="pillars-title">
-        <div className="container py-16 sm:py-20">
-          <div className="max-w-2xl">
-            <h2 id="pillars-title" className="text-2xl font-bold sm:text-3xl">{h.pillarsTitle}</h2>
+      {/* PILARES: duas linhas alternando larga e estreita; Planejar abre por ser o ponto de partida */}
+      <section className="bg-surface-2/70" aria-labelledby="pillars-title">
+        <div className="container py-20">
+          <Reveal className="max-w-2xl">
+            <h2 id="pillars-title" className="text-title-2 sm:text-title-1">{h.pillarsTitle}</h2>
             <p className="mt-3 text-muted">{h.pillarsText}</p>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map(({ icon: Icon, href, title, text, cta }) => (
-              <Link key={href} href={href} className="flex flex-col rounded-2xl border border-border bg-bg p-6 transition-colors duration-150 hover:border-primary">
-                <h3 className="flex items-center gap-2 text-lg font-semibold"><Icon className="h-5 w-5 text-primary" aria-hidden />{title}</h3>
-                <p className="mt-2 flex-1 text-sm text-muted">{text}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">{cta}<ArrowRight className="h-4 w-4" aria-hidden /></span>
-              </Link>
+          </Reveal>
+          {[pillars.slice(0, 2), pillars.slice(2, 4)].map((row, r) => (
+          <Reveal key={r} stagger={0.08} className={cn("mt-5 grid gap-5 md:grid-cols-2", r === 0 ? "mt-10 lg:grid-cols-[1.5fr_1fr]" : "lg:grid-cols-[1fr_1.5fr]")}>
+            {row.map(({ href, title, text, cta, photo }) => (
+              <RevealItem key={href} className="flex [&>*]:w-full">
+                <Link
+                  href={href}
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift"
+                >
+                  <Photo
+                    src={unsplash(photo?.src ?? "", 1000)}
+                    alt={photo?.alt ?? ""}
+                    zoom
+                    className="h-52 w-full sm:h-60"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                  />
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-xl font-bold">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">
+                      {cta}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+                    </span>
+                  </div>
+                </Link>
+              </RevealItem>
             ))}
-          </div>
+          </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* REALIDADE */}
-      <section className="container py-16 sm:py-20" aria-labelledby="reality-title">
-        <div className="grid gap-10 rounded-2xl bg-[#0B3436] p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:p-12 dark:bg-surface-2">
-          <div>
-            <h2 id="reality-title" className="text-2xl font-bold text-white sm:text-3xl">{h.realityTitle}</h2>
-            <p className="mt-4 leading-relaxed text-white/80">{h.realityText}</p>
-            <LinkButton href="/seguranca" variant="outline" className="mt-6 border-white/40 bg-transparent text-white hover:bg-white/10">{h.realityCta}</LinkButton>
-            <p className="mt-6 text-xs leading-relaxed text-white/70">{h.realitySource}</p>
-          </div>
-          <dl className="grid gap-x-8 sm:grid-cols-2">
+      {/* REALIDADE: areia sobre petróleo, como no manual */}
+      <section className="bg-[#163A3D] text-[#FAF6F1] dark:bg-surface" aria-labelledby="reality-title">
+        <div className="container grid gap-12 py-20 lg:grid-cols-[1fr_1.3fr]">
+          <Reveal>
+            <Nana pose="alerta" tone="sand" className="mb-6 h-28 w-28" />
+            <h2 id="reality-title" className="text-title-2 text-[#FAF6F1] sm:text-title-1">{h.realityTitle}</h2>
+            <p className="mt-5 leading-relaxed text-[#FAF6F1]/80">{h.realityText}</p>
+            <LinkButton href="/seguranca" variant="inverseOutline" className="mt-7">
+              {h.realityCta}
+            </LinkButton>
+            <p className="mt-8 text-xs leading-relaxed text-[#FAF6F1]/65">{h.realitySource}</p>
+          </Reveal>
+          <Reveal as="div" stagger={0.06} className="grid gap-x-10 sm:grid-cols-2">
             {reality.map(({ title, text }) => (
-              <div key={title} className="border-t border-white/20 py-4">
-                <dt className="text-sm font-semibold text-white">{title}</dt>
-                <dd className="mt-1 text-sm text-white/80">{text}</dd>
+              <RevealItem key={title} className="border-t border-[#FAF6F1]/20 py-5">
+                <p className="font-display font-bold">{title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#FAF6F1]/80">{text}</p>
+              </RevealItem>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* COMO FUNCIONA: sequência real, por isso numerada */}
+      <section id="como-funciona" className="container scroll-mt-20 py-20" aria-labelledby="steps-title">
+        <Reveal>
+          <h2 id="steps-title" className="text-title-2 sm:text-title-1">{h.stepsTitle}</h2>
+        </Reveal>
+        <div className="mt-10 grid items-end gap-10 md:grid-cols-[auto_1fr]">
+          {/* Nana numa coluna própria, apontando para os três passos */}
+          <Nana pose="apontando" className="hidden h-36 w-36 md:block lg:h-44 lg:w-44" />
+        <Reveal as="ol" stagger={0.12} className="grid gap-10 md:grid-cols-3">
+          {[h.steps.one, h.steps.two, h.steps.three].map((step, i) => (
+            <RevealItem as="li" key={step.title} className="relative">
+              <div className="border-b border-border pb-3">
+                <span className="font-display text-6xl font-extrabold leading-none text-primary/15" aria-hidden>{i + 1}</span>
+              </div>
+              <h3 className="mt-4 text-xl font-bold"><span className="sr-only">{i + 1}. </span>{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+            </RevealItem>
+          ))}
+        </Reveal>
+        </div>
+
+        {/* Título em cima; foto e lista lado a lado, com a lista ocupando a altura exata da foto */}
+        <Reveal className="mt-24">
+          <h2 className="text-title-2 sm:text-title-1">{h.audienceTitle}</h2>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <Photo
+              src={unsplash(photos.home.travel.src, 900)}
+              alt={photos.home.travel.alt}
+              className="hidden h-full min-h-[320px] rounded-2xl lg:block"
+              sizes="35vw"
+            />
+          <dl className="grid grid-rows-3 divide-y divide-border border-y border-border">
+            {[h.audience.remote, h.audience.onsite, h.audience.nomad].map(({ title, text }) => (
+              <div key={title} className="flex flex-col justify-center py-5">
+                <dt className="font-display text-lg font-bold">{title}</dt>
+                <dd className="mt-1.5 leading-relaxed text-muted">{text}</dd>
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      {/* COMO FUNCIONA + PÚBLICO */}
-      <section className="container pb-16 sm:pb-20" aria-labelledby="steps-title">
-        <h2 id="steps-title" className="text-2xl font-bold sm:text-3xl">{h.stepsTitle}</h2>
-        <ol className="mt-6 grid gap-x-8 md:grid-cols-3">
-          {[h.steps.one, h.steps.two, h.steps.three].map((step, i) => (
-            <li key={step.title} className="border-t-2 border-primary py-4">
-              <h3 className="text-lg font-semibold"><span className="text-primary">{i + 1}.</span> {step.title}</h3>
-              <p className="mt-1.5 text-sm text-muted">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-
-        <h2 className="mt-20 text-2xl font-bold sm:text-3xl">{h.audienceTitle}</h2>
-        <dl className="mt-6 grid gap-x-8 md:grid-cols-3">
-          {[h.audience.remote, h.audience.onsite, h.audience.nomad].map(({ title, text }) => (
-            <div key={title} className="border-t border-border py-4">
-              <dt className="font-semibold">{title}</dt>
-              <dd className="mt-1.5 text-sm text-muted">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* DEPOIMENTOS */}
-      <section className="border-y border-border bg-surface" aria-labelledby="stories-title">
-        <div className="container py-16 sm:py-20">
-          <h2 id="stories-title" className="text-2xl font-bold sm:text-3xl">{h.storiesTitle}</h2>
-          <p className="mt-2 text-sm text-muted">{h.storiesNote}</p>
-          <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
-            {testimonials.map((item) => (
-              <figure key={item.id} className="flex flex-col border-t border-border pt-5">
-                <blockquote className="flex-1 leading-relaxed">“{l(item.text)}”</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3">
-                  <Avatar name={item.name} color={item.color} />
-                  <div>
-                    <p className="text-sm font-semibold">{item.name}</p>
-                    <p className="text-xs text-muted">{l(item.role)}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
           </div>
+        </Reveal>
+      </section>
+
+      {/* HISTÓRIAS */}
+      <section className="border-y border-border bg-surface" aria-labelledby="stories-title">
+        <div className="container py-20">
+          <Reveal>
+            <h2 id="stories-title" className="text-title-2 sm:text-title-1">{h.storiesTitle}</h2>
+            <p className="mt-2 text-sm text-muted">{h.storiesNote}</p>
+          </Reveal>
+          <Reveal stagger={0.1} className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
+            {testimonials.map((item) => {
+              return (
+                <RevealItem key={item.id}>
+                  <figure className="flex h-full flex-col">
+                    <blockquote className="flex-1 text-lg leading-relaxed">“{l(item.text)}”</blockquote>
+                    <figcaption className="mt-6 flex items-center gap-3">
+                      <Avatar name={item.name} color={item.color} src={userAvatar(testimonialAvatar[item.id])} size="lg" />
+                      <div>
+                        <p className="font-semibold">{item.name}</p>
+                        <p className="text-sm text-muted">{l(item.role)}</p>
+                      </div>
+                    </figcaption>
+                  </figure>
+                </RevealItem>
+              );
+            })}
+          </Reveal>
         </div>
       </section>
 
       {/* CTA FINAL */}
-      <section className="container py-16 sm:py-20">
-        <div className="flex flex-col items-start gap-6 rounded-2xl bg-primary-soft p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-bold sm:text-3xl">{h.finalTitle}</h2>
-            <p className="mt-2 text-muted">{h.finalText}</p>
+      <section className="container py-20">
+        <Reveal className="flex flex-col items-start gap-6 rounded-2xl bg-primary px-8 py-10 text-primary-fg sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex max-w-2xl items-center gap-6">
+            <Nana pose="comemorando" tone="sand" className="hidden h-28 w-28 shrink-0 sm:block" />
+            <div>
+            <h2 className="text-title-2 text-primary-fg sm:text-title-1">{h.finalTitle}</h2>
+            <p className="mt-2 text-primary-fg/80">{h.finalText}</p>
+            </div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <LinkButton href={startHref} size="lg">{h.finalPrimary}</LinkButton>
-            <LinkButton href="/comunidade" size="lg" variant="outline">{h.finalSecondary}</LinkButton>
+            <LinkButton href={startHref} size="lg" variant="inverse">{h.finalPrimary}</LinkButton>
+            <LinkButton href="/comunidade" size="lg" variant="inverseOutline">{h.finalSecondary}</LinkButton>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );
 }
 
-/** Prévia da interface do planejador, marcada como exemplo. */
-function HeroPreview() {
+/** Foto real + prévia do planejador que dá para marcar. A Nana acena (boas-vindas). */
+function HeroVisual() {
   const { t } = useI18n();
   const h = t.home;
+  const reduce = useReducedMotion();
+  const [done, setDone] = useState([true, true, false]);
+  const items = [h.previewItem1, h.previewItem2, h.previewItem3];
+  // 12 tarefas no total; a prévia começa em 7 concluídas, como no texto original.
+  const completed = 5 + done.filter(Boolean).length;
+  const pct = Math.round((completed / 12) * 100);
+
   return (
-    <figure className="mx-auto w-full max-w-md lg:max-w-none">
-      <Card className="p-5 sm:p-6" aria-hidden>
-        <div className="flex items-center justify-between">
-          <p className="font-display font-semibold">{h.previewTitle}</p>
-          <span className="text-sm font-semibold tabular-nums text-primary">58%</span>
+    <motion.figure
+      className="relative mx-auto w-full max-w-lg lg:max-w-none"
+      initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+    >
+      <Photo
+        src={unsplash(photos.home.hero.src, 1400)}
+        alt={photos.home.hero.alt}
+        priority
+        position="center 30%"
+        className="aspect-[4/5] w-full rounded-2xl sm:aspect-[5/4] lg:aspect-[4/5]"
+        sizes="(min-width: 1024px) 45vw, 100vw"
+      />
+
+      <motion.div
+        className="absolute -bottom-8 left-4 right-4 rounded-xl border border-border bg-surface p-5 shadow-lift sm:left-auto sm:right-6 sm:w-80"
+        initial={reduce ? false : { opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+      >
+        {/* Nana fica dentro do card: petróleo sobre fundo claro, como pede o manual. */}
+        <div className="flex items-end gap-3">
+          <div className="flex flex-1 items-center justify-between">
+            <p className="font-display font-bold">{h.previewTitle}</p>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={pct}
+                className="text-sm font-semibold tabular-nums text-primary"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+              >
+                {pct}%
+              </motion.span>
+            </AnimatePresence>
+          </div>
+          <Nana pose="acenando" className="-mt-2 h-14 w-14 shrink-0" />
         </div>
-        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface-2"><div className="h-full w-[58%] rounded-full bg-primary" /></div>
-        <p className="mt-2 text-xs text-muted">{h.previewTasks}</p>
-        <ul className="mt-4 divide-y divide-border border-t border-border">
-          {[[h.previewItem1, true], [h.previewItem2, true], [h.previewItem3, false]].map(([label, done]) => (
-            <li key={String(label)} className="flex items-center gap-3 py-2.5 text-sm">
-              {done ? <CheckCircle2 className="h-5 w-5 text-success" /> : <Circle className="h-5 w-5 text-muted" />}
-              <span className={done ? "text-muted line-through" : ""}>{label}</span>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+          <motion.div className="h-full rounded-full bg-primary" animate={{ width: `${pct}%` }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} />
+        </div>
+        <ul className="mt-3 divide-y divide-border">
+          {items.map((label, i) => (
+            <li key={label}>
+              <button
+                type="button"
+                aria-pressed={done[i]}
+                onClick={() => setDone((d) => d.map((v, j) => (j === i ? !v : v)))}
+                className="flex min-h-[44px] w-full items-center gap-3 py-2 text-left text-sm"
+              >
+                <span
+                  className={cn(
+                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-200",
+                    done[i] ? "border-success bg-success text-white" : "border-border",
+                  )}
+                >
+                  <AnimatePresence>
+                    {done[i] && (
+                      <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 22 }}>
+                        <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </span>
+                <span className={cn("transition-colors duration-200", done[i] && "text-muted line-through")}>{label}</span>
+              </button>
             </li>
           ))}
         </ul>
-      </Card>
-      <figcaption className="mt-2 text-xs text-muted">{h.previewCaption}</figcaption>
-    </figure>
+      </motion.div>
+      <figcaption className="mt-12 text-xs text-muted sm:text-right">{h.previewCaption}</figcaption>
+    </motion.figure>
   );
 }

@@ -71,7 +71,7 @@ export const housingTopics: HousingTopic[] = [
 export const testimonials: Testimonial[] = [
   {
     id: "t1", name: "Júlia M.", color: "#BE5436",
-    role: { pt: "Marketing · primeira viagem planejada", en: "Marketing · first trip planned", es: "Marketing · primer viaje planificado" },
+    role: { pt: "Marketing, primeira viagem planejada", en: "Marketing, first trip planned", es: "Marketing, primer viaje planificado" },
     text: {
       pt: "O checklist me fez perceber que eu não tinha pensado em plano de retorno. Ajustei meu orçamento antes de comprar a passagem.",
       en: "The checklist made me realize I hadn't thought about a return plan. I adjusted my budget before buying the ticket.",
@@ -80,7 +80,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "t2", name: "Diego F.", color: "#3858A5",
-    role: { pt: "Desenvolvedor · nômade há 4 anos", en: "Developer · nomad for 4 years", es: "Desarrollador · nómada hace 4 años" },
+    role: { pt: "Desenvolvedor, nômade há 4 anos", en: "Developer, nomad for 4 years", es: "Desarrollador, nómada hace 4 años" },
     text: {
       pt: "Gosto de responder iniciantes porque eu também errei muito no começo, principalmente com fuso horário e contratos.",
       en: "I like answering beginners because I also made a lot of mistakes at first, especially with time zones and contracts.",
@@ -89,7 +89,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "t3", name: "Rafael N.", color: "#925806",
-    role: { pt: "Fisioterapeuta · em transição para o atendimento on-line", en: "Physiotherapist · moving to online care", es: "Fisioterapeuta · en transición a la atención en línea" },
+    role: { pt: "Fisioterapeuta em transição para o atendimento on-line", en: "Physiotherapist moving to online care", es: "Fisioterapeuta en transición a la atención en línea" },
     text: {
       pt: "Ainda atendo presencialmente. Entender as formas de contratação e começar com parte dos atendimentos on-line me ajudou a traçar um plano realista, por etapas.",
       en: "I still see patients in person. Understanding the types of contracts and starting with some sessions online helped me draw up a realistic, step-by-step plan.",
@@ -187,15 +187,15 @@ export const onsiteSuggestion: Suggestion = {
 
 /** Categorias de publicação relacionadas a cada preocupação (para recomendações). */
 export const concernToCategory: Record<Concern, PostCategory[]> = {
-  planning: ["planning"],
+  planning: ["planning", "money"],
   work: ["work"],
-  income: ["planning", "work"],
+  income: ["money", "work"],
   contract: ["work", "documents"],
   housing: ["housing", "destinations"],
   connectivity: ["destinations", "housing"],
   visa: ["documents"],
-  language: ["community", "destinations"],
-  community: ["community", "safety"],
+  language: ["destinations", "wellbeing"],
+  community: ["wellbeing", "safety"],
   safety: ["safety", "wellbeing"],
   wellbeing: ["wellbeing"],
   other: ["planning"],

@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { groupIcons, groupOrder } from "@/components/layout/SearchDialog";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState, Skeleton } from "@/components/ui/States";
@@ -43,14 +43,14 @@ function SearchInner() {
           return (
             <section key={g} aria-labelledby={`g-${g}`}>
               <h2 id={`g-${g}`} className="mb-2 text-base font-semibold">{t.search.groups[g]} ({items.length})</h2>
-              <Card className="divide-y divide-border">
+              <Section className="divide-y divide-border">
                 {items.map((r) => (
                   <Link key={`${r.group}-${r.id}`} href={r.href} className="flex items-center gap-3 px-4 py-3 hover:bg-surface-2">
                     <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                     <span className="min-w-0"><span className="block truncate text-sm font-medium">{r.title}</span>{r.subtitle && <span className="block truncate text-xs text-muted">{r.subtitle}</span>}</span>
                   </Link>
                 ))}
-              </Card>
+              </Section>
             </section>
           );
         })}

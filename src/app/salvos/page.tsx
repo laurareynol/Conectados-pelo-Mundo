@@ -4,7 +4,7 @@ import { Bookmark } from "lucide-react";
 import { useState } from "react";
 import { SavedList, useResolvedSaved } from "@/components/features/SavedList";
 import { LinkButton } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState, Skeleton } from "@/components/ui/States";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -41,7 +41,7 @@ export default function SavedPage() {
         ) : items.length === 0 ? (
           <EmptyState icon={<Bookmark className="h-6 w-6" />} title={t.saved.emptyTitle} text={t.saved.emptyText} action={<LinkButton href="/trabalho">{t.saved.explore}</LinkButton>} />
         ) : (
-          <Card className="px-5 py-2"><SavedList items={items} /></Card>
+          <Section className="px-5 py-2"><SavedList items={items} /></Section>
         )}
       </div>
     </div>

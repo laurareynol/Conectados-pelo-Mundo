@@ -26,16 +26,24 @@ const config: Config = {
         sans: ["'Inter Variable'", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["'Plus Jakarta Sans Variable'", "'Inter Variable'", "ui-sans-serif", "system-ui", "sans-serif"],
       },
-      borderRadius: { lg: "0.5rem", xl: "0.625rem", "2xl": "0.875rem" },
+      // Escala do manual (p. 10): Título 1 40/48, Título 2 28/36, texto 16/24, apoio 14/20, legenda 12/16.
+      fontSize: {
+        "title-1": ["2.5rem", { lineHeight: "3rem", fontWeight: "700" }],
+        "title-2": ["1.75rem", { lineHeight: "2.25rem", fontWeight: "700" }],
+        hero: ["clamp(2.5rem, 6vw, 4rem)", { lineHeight: "1.05", fontWeight: "800" }],
+      },
+      // Raio com significado: sm em tags, lg em campos e botões, xl em cards, 2xl em fotos.
+      borderRadius: { sm: "0.25rem", lg: "0.5rem", xl: "0.75rem", "2xl": "1.25rem" },
       boxShadow: {
-        card: "0 1px 2px rgb(11 52 54 / 0.05)",
-        lift: "0 2px 4px rgb(11 52 54 / 0.06), 0 8px 16px -6px rgb(11 52 54 / 0.16)",
+        card: "0 1px 2px rgb(22 58 61 / 0.06)",
+        lift: "0 2px 4px rgb(22 58 61 / 0.06), 0 10px 18px -8px rgb(22 58 61 / 0.22)",
       },
       keyframes: {
         "fade-in": { from: { opacity: "0", transform: "translateY(4px)" }, to: { opacity: "1", transform: "none" } },
         shimmer: { "100%": { transform: "translateX(100%)" } },
+        pop: { "0%": { transform: "scale(1)" }, "40%": { transform: "scale(1.3)" }, "100%": { transform: "scale(1)" } },
       },
-      animation: { "fade-in": "fade-in .25s ease-out both" },
+      animation: { "fade-in": "fade-in .25s ease-out both", pop: "pop .35s ease-out" },
     },
   },
   plugins: [],

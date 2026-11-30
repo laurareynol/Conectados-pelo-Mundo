@@ -3,7 +3,7 @@
 import { ArrowRight, CircleMinus, CirclePlus } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PillarNav } from "@/components/layout/PillarNav";
@@ -27,7 +27,7 @@ export default function GuidePage() {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
         <nav aria-label={g.onThisPage} className="lg:sticky lg:top-24 lg:self-start">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{g.onThisPage}</p>
+          <p className="mb-2 text-sm font-semibold">{g.onThisPage}</p>
           <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
             <li><a href="#viabilidade" className="block rounded-lg px-3 py-1.5 text-sm hover:bg-surface-2">{g.viability.title}</a></li>
             {workGuides.map((x) => (
@@ -41,7 +41,7 @@ export default function GuidePage() {
         <div className="min-w-0 space-y-5">
           <ViabilityCheck />
           {workGuides.map((x) => (
-            <Card as="section" key={x.id} id={x.id} aria-labelledby={`${x.id}-t`} className="scroll-mt-24 p-5 sm:p-6">
+            <Section as="section" key={x.id} id={x.id} aria-labelledby={`${x.id}-t`} className="scroll-mt-24 p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 id={`${x.id}-t`} className="text-xl font-bold">{l(x.title)}</h2>
@@ -68,16 +68,16 @@ export default function GuidePage() {
               <Link href={`/trabalho?vinculo=${x.contract}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                 {g.seeJobs}<ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-            </Card>
+            </Section>
           ))}
 
-          <Card as="section" id="regulamentadas" aria-labelledby="reg-t" className="scroll-mt-24 p-5 sm:p-6">
+          <Section as="section" id="regulamentadas" aria-labelledby="reg-t" className="scroll-mt-24 p-5 sm:p-6">
             <h2 id="reg-t" className="text-xl font-bold">{g.regulated.title}</h2>
             <p className="mt-2 leading-relaxed">{g.regulated.text}</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">{g.regulated.items.map((x, i) => <li key={i}>{x}</li>)}</ul>
-          </Card>
+          </Section>
 
-          <Card as="section" id="comparativo" aria-labelledby="cmp-t" className="scroll-mt-24 overflow-hidden">
+          <Section as="section" id="comparativo" aria-labelledby="cmp-t" className="scroll-mt-24 overflow-hidden">
             <h2 id="cmp-t" className="p-5 pb-3 text-xl font-bold">{g.compareTitle}</h2>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[520px] text-sm">
@@ -109,7 +109,7 @@ export default function GuidePage() {
               </table>
             </div>
             <p className="px-5 py-3 text-xs text-muted">{g.disclaimer}</p>
-          </Card>
+          </Section>
         </div>
       </div>
     </div>
@@ -131,7 +131,7 @@ function ViabilityCheck() {
   const score = viabilityKeys.filter(ok).length;
   const result = answered < viabilityKeys.length ? null : score === 5 ? v.resultReady : score >= 3 ? v.resultAdjust : v.resultPrepare;
   return (
-    <Card as="section" id="viabilidade" aria-labelledby="via-t" className="scroll-mt-24 p-5 sm:p-6">
+    <Section as="section" id="viabilidade" aria-labelledby="via-t" className="scroll-mt-24 p-5 sm:p-6">
       <h2 id="via-t" className="text-xl font-bold">{v.title}</h2>
       <p className="mt-1 text-muted">{v.text}</p>
       <ol className="mt-4 space-y-3">
@@ -165,6 +165,6 @@ function ViabilityCheck() {
         )}
       </div>
       <p className="mt-3 text-xs text-muted">{v.note}</p>
-    </Card>
+    </Section>
   );
 }

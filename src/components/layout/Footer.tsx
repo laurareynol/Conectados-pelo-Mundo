@@ -12,10 +12,10 @@ export function Footer() {
     { title: t.footer.legal, links: [["/termos", t.nav.terms], ["/privacidade", t.nav.privacy]] },
   ];
   return (
-    <footer className="mt-16 border-t border-border bg-surface pb-24 lg:pb-0">
+    <footer className="mt-20 border-t border-border bg-surface-2/60 pb-24 lg:pb-0">
       <div className="container grid gap-8 py-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-xs">
-          <div className="flex items-center gap-2"><LogoMark className="h-9 w-9" /><span className="font-display font-extrabold">{t.common.appName}</span></div>
+          <div className="flex items-center gap-2.5 text-primary"><LogoMark className="h-11 w-11" /><span className="font-display font-bold leading-tight">Conectados<br />pelo Mundo</span></div>
           <p className="mt-3 text-sm text-muted">{t.footer.about}</p>
         </div>
         {cols.map((col) => (

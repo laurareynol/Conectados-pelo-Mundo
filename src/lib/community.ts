@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { posts as demoPosts } from "@/data/posts";
+import { userAvatar } from "@/data/photos";
 import { getUser } from "@/data/users";
 import type { DemoUser, Post } from "@/data/types";
 import { useStore } from "@/store/AppStore";
@@ -22,7 +23,7 @@ export function resolveAuthor(id: string, profile: UserProfile | null, youLabel:
     return { id, name: profile?.name || youLabel, color: profile?.avatarColor ?? "#6B7280", avatar: profile?.avatar, mentor: !!profile?.mentor, isMe: true };
   }
   const u = getUser(id);
-  return { id, name: u?.name ?? "—", color: u?.color ?? "#6B7280", mentor: !!u?.mentor, isMe: false, user: u };
+  return { id, name: u?.name ?? "—", color: u?.color ?? "#6B7280", avatar: userAvatar(u?.id), mentor: !!u?.mentor, isMe: false, user: u };
 }
 
 export interface FeedPost extends Post {

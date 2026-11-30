@@ -4,10 +4,11 @@ import { CheckCircle2, FileText } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Reveal } from "@/components/motion/Reveal";
 import { useToast } from "@/components/ui/Toast";
 import { safetySections, transparencyItems } from "@/data/safety";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -21,11 +22,11 @@ export default function SafetyPage() {
 
   return (
     <div className="container pb-10">
-      <PageHeader title={s.title} subtitle={s.subtitle} />
+      <PageHeader title={s.title} subtitle={s.subtitle} nana="alerta" />
 
       <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
         <nav aria-label={s.onThisPage} className="lg:sticky lg:top-24 lg:self-start">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{s.onThisPage}</p>
+          <p className="mb-2 text-sm font-semibold">{s.onThisPage}</p>
           <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
             {safetySections.map((x) => <li key={x.id}><a href={`#${x.id}`} className="block rounded-lg px-3 py-1.5 text-sm hover:bg-surface-2">{l(x.title)}</a></li>)}
             <li><a href="#transparencia" className="block rounded-lg px-3 py-1.5 text-sm hover:bg-surface-2">{s.transparencyTitle}</a></li>
@@ -36,13 +37,13 @@ export default function SafetyPage() {
 
         <div className="min-w-0 space-y-10">
           {safetySections.map((x) => (
-            <section key={x.id} id={x.id} aria-labelledby={`${x.id}-t`} className="scroll-mt-24 border-t border-border pt-6 first:border-t-0 first:pt-0">
+            <Reveal as="section" key={x.id} id={x.id} aria-labelledby={`${x.id}-t`} className="scroll-mt-24 border-t border-border pt-6 first:border-t-0 first:pt-0">
               <h2 id={`${x.id}-t`} className="text-xl font-bold">{l(x.title)}</h2>
               <p className="mt-1 max-w-2xl text-muted">{l(x.intro)}</p>
               <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-primary">
                 {x.items.map((item, i) => <li key={i}>{l(item)}</li>)}
               </ul>
-            </section>
+            </Reveal>
           ))}
 
           <section id="transparencia" aria-labelledby="tr-t" className="scroll-mt-24 border-t border-border pt-6">
@@ -64,7 +65,7 @@ export default function SafetyPage() {
             <p className="text-sm text-muted">{s.legalDemo}</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {[["/termos", s.terms], ["/privacidade", s.privacy]].map(([href, label]) => (
-                <Link key={href} href={href} className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors duration-150 hover:border-primary">
+                <Link key={href} href={href} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 transition-colors duration-150 hover:border-primary">
                   <FileText className="h-5 w-5 text-primary" aria-hidden /><span className="font-medium">{label}</span>
                 </Link>
               ))}
@@ -103,13 +104,13 @@ function ReportForm() {
   };
 
   return (
-    <Card as="section" id="denuncia" aria-labelledby="rep-t" className="scroll-mt-24 p-5 sm:p-6">
+    <Section as="section" id="denuncia" aria-labelledby="rep-t" className="scroll-mt-24 p-5 sm:p-6">
       <h2 id="rep-t" className="text-lg font-semibold">{s.reportTitle}</h2>
       <p className="mt-1 text-sm text-muted">{s.reportText}</p>
       <Notice tone="demo" className="mt-4">{s.reportDemo}</Notice>
 
       {code ? (
-        <div role="status" className="mt-5 rounded-2xl border border-success/30 bg-success-soft p-5">
+        <div role="status" className="mt-5 rounded-xl border border-success/30 bg-success-soft p-5">
           <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="h-5 w-5 text-success" aria-hidden />{s.reportSuccessTitle}</p>
           <p className="mt-1 text-sm">{fmt(s.reportSuccess, { code })}</p>
           <Button variant="outline" size="sm" className="mt-4" onClick={() => setCode(null)}>{s.reportAnother}</Button>
@@ -142,12 +143,12 @@ function ReportForm() {
             {state.reports.slice(0, 5).map((r) => (
               <li key={r.code} className="flex flex-wrap justify-between gap-2 rounded-lg bg-surface-2 px-3 py-2">
                 <span className="font-mono text-xs">{r.code}</span>
-                <span className="text-xs text-muted">{s.reportTypes[r.type as keyof typeof s.reportTypes] ?? r.type} · {formatDate(r.createdAt)}</span>
+                <span className="text-xs text-muted">{s.reportTypes[r.type as keyof typeof s.reportTypes] ?? r.type}, {formatDate(r.createdAt)}</span>
               </li>
             ))}
           </ul>
         </div>
       )}
-    </Card>
+    </Section>
   );
 }

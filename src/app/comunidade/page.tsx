@@ -4,27 +4,27 @@ import { MessageSquarePlus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
+import { Composer } from "@/components/features/Composer";
 import { FilterSelect } from "@/components/features/FilterSelect";
 import { PostCard } from "@/components/features/PostCard";
-import { Avatar } from "@/components/ui/Avatar";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Field, Input, Select, Textarea } from "@/components/ui/Field";
-import { Notice } from "@/components/ui/Notice";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { TopicCover } from "@/components/features/TopicCover";
 import { PillarNav } from "@/components/layout/PillarNav";
+import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { Avatar } from "@/components/ui/Avatar";
+import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Field";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState, Skeleton } from "@/components/ui/States";
-import { useToast } from "@/components/ui/Toast";
 import { destinations } from "@/data/destinations";
+import { userAvatar } from "@/data/photos";
+import { topics } from "@/data/topics";
+import type { LanguageCode, PostType } from "@/data/types";
 import { users } from "@/data/users";
-import type { LanguageCode, PostCategory, PostType } from "@/data/types";
 import { useI18n } from "@/i18n/I18nProvider";
-import { needsModeration, useFeed } from "@/lib/community";
+import { useFeed } from "@/lib/community";
 import { cn } from "@/lib/utils";
 import { useStore } from "@/store/AppStore";
 
-const categories: PostCategory[] = ["work", "housing", "planning", "destinations", "documents", "community", "safety", "wellbeing"];
 const langs: LanguageCode[] = ["pt", "en", "es"];
 
 function CommunityInner() {
@@ -37,7 +37,6 @@ function CommunityInner() {
   const c = t.community;
 
   const [type, setType] = useState<PostType | "all">("all");
-  const [category, setCategory] = useState<PostCategory | "">("");
   const [lang, setLang] = useState<LanguageCode | "">("");
   const [dest, setDest] = useState<string>("");
   const [sort, setSort] = useState<"recent" | "popular">("recent");
@@ -47,21 +46,16 @@ function CommunityInner() {
     if (hydrated && focusPost) setTimeout(() => document.getElementById(`post-${focusPost}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   }, [hydrated, focusPost]);
 
+  const visible = useMemo(() => feed.filter((p) => !p.pendingReview || p.authorId === "me"), [feed]);
   const results = useMemo(
     () =>
-      feed
-        .filter((p) =>
-          (!p.pendingReview || p.authorId === "me") &&
-          (type === "all" || p.type === type) &&
-          (!category || p.category === category) &&
-          (!lang || p.lang === lang) &&
-          (!dest || p.destinationId === dest),
-        )
+      visible
+        .filter((p) => (type === "all" || p.type === type) && (!lang || p.lang === lang) && (!dest || p.destinationId === dest))
         .sort((a, b) => (sort === "popular" ? b.likeCount - a.likeCount : b.createdAt.localeCompare(a.createdAt))),
-    [feed, type, category, lang, dest, sort],
+    [visible, type, lang, dest, sort],
   );
 
-  const clear = () => { setType("all"); setCategory(""); setLang(""); setDest(""); };
+  const clear = () => { setType("all"); setLang(""); setDest(""); };
   const mentors = users.filter((u) => u.mentor).slice(0, 4);
 
   return (
@@ -70,32 +64,59 @@ function CommunityInner() {
       <PageHeader
         title={c.title}
         subtitle={c.subtitle}
+        nana="acenando"
+        nanaSide="start"
         actions={<Button onClick={() => setComposerOpen(true)} aria-expanded={composerOpen} aria-controls="composer"><MessageSquarePlus className="h-4 w-4" aria-hidden />{c.newPost}</Button>}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-        <div className="min-w-0">
-          <Composer open={composerOpen} onClose={() => setComposerOpen(false)} />
-          <div role="tablist" aria-label={c.filterType} className="flex gap-1 overflow-x-auto border-b border-border">
-            {(["all", "question", "story"] as const).map((x) => (
-              <button
-                key={x}
-                role="tab"
-                type="button"
-                aria-selected={type === x}
-                onClick={() => setType(x)}
-                className={cn("-mb-px whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium", type === x ? "border-primary text-primary" : "border-transparent text-muted hover:text-fg")}
-              >
-                {x === "all" ? t.common.all : t.labels.postType[x]}
-              </button>
-            ))}
+      <Composer open={composerOpen} onClose={() => setComposerOpen(false)} />
+
+      {/* Tópicos: cada um tem página própria, com capa animada */}
+      <section aria-labelledby="topics-title">
+        <h2 id="topics-title" className="text-title-2">{c.topicsTitle}</h2>
+        <p className="mt-2 max-w-xl text-muted">{c.topicsText}</p>
+        <Reveal as="ul" stagger={0.05} className="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4">
+          {topics.map((topic) => {
+            const n = visible.filter((p) => p.category === topic.category).length;
+            return (
+              <RevealItem as="li" key={topic.slug}>
+                <Link href={`/comunidade/${topic.slug}`} className="group block rounded-xl">
+                  <TopicCover topic={topic} className="aspect-[4/3] rounded-xl transition-transform duration-300 ease-out group-hover:-translate-y-1" />
+                  <h3 className="mt-3 font-display font-bold leading-tight group-hover:text-primary">{t.labels.postCategory[topic.category]}</h3>
+                  <p className="mt-0.5 text-sm text-muted">{fmt(n === 1 ? c.topicCountOne : c.topicCount, { n })}</p>
+                </Link>
+              </RevealItem>
+            );
+          })}
+        </Reveal>
+        <p className="mt-4 text-xs text-muted">{c.gifCredit}</p>
+      </section>
+
+      <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_280px]">
+        <section aria-labelledby="recent-title" className="min-w-0">
+          <h2 id="recent-title" className="text-title-2">{c.recentTitle}</h2>
+
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-b border-border">
+            <div role="tablist" aria-label={c.filterType} className="-mb-px flex gap-1 overflow-x-auto">
+              {(["all", "question", "story"] as const).map((x) => (
+                <button
+                  key={x}
+                  role="tab"
+                  type="button"
+                  aria-selected={type === x}
+                  onClick={() => setType(x)}
+                  className={cn("min-h-[44px] whitespace-nowrap border-b-2 px-4 text-sm font-medium transition-colors", type === x ? "border-primary text-primary" : "border-transparent text-muted hover:text-fg")}
+                >
+                  {x === "all" ? t.common.all : t.labels.postType[x]}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <form role="search" aria-label={t.common.filters} onSubmit={(e) => e.preventDefault()} className="mt-4 grid gap-3 sm:grid-cols-4">
-            <FilterSelect id="c-cat" label={c.filterCategory} value={category} onChange={setCategory} options={categories.map((x) => ({ value: x, label: t.labels.postCategory[x] }))} />
+          <form role="search" aria-label={t.common.filters} onSubmit={(e) => e.preventDefault()} className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <FilterSelect id="c-lang" label={c.filterLanguage} value={lang} onChange={setLang} options={langs.map((x) => ({ value: x, label: t.labels.lang[x] }))} />
             <FilterSelect id="c-dest" label={c.filterDestination} value={dest} onChange={setDest} options={destinations.map((d) => ({ value: d.id, label: l(d.city) }))} />
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <label htmlFor="c-sort" className="mb-1 block text-xs font-medium text-muted">{t.common.sortBy}</label>
               <Select id="c-sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="h-10">
                 <option value="recent">{c.sortRecent}</option>
@@ -106,9 +127,9 @@ function CommunityInner() {
 
           <p className="mt-4 text-sm text-muted" aria-live="polite">{fmt(c.count, { n: results.length })}</p>
 
-          <div className="mt-3 space-y-4">
+          <div className="mt-2">
             {!hydrated ? (
-              Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-48" />)
+              Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="mb-4 h-40" />)
             ) : results.length === 0 ? (
               <EmptyState
                 title={c.emptyTitle}
@@ -119,124 +140,35 @@ function CommunityInner() {
               results.map((p) => <PostCard key={p.id} post={p} defaultOpen={p.id === focusPost} highlight={p.id === focusPost} />)
             )}
           </div>
-        </div>
+        </section>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <Notice tone="safety" title={c.moderationTitle} action={<Link href="/seguranca#regras" className="text-sm font-semibold text-primary hover:underline">{c.rulesLink}</Link>}>
-            {c.moderationText}
-          </Notice>
-          <Card as="section" aria-labelledby="people" className="p-5">
-            <h2 id="people" className="font-semibold">{c.peopleTitle}</h2>
-            <p className="text-xs text-muted">{c.peopleText}</p>
-            <ul className="mt-3 space-y-3">
+        <aside className="space-y-10 lg:sticky lg:top-24 lg:self-start">
+          <section aria-labelledby="people">
+            <h2 id="people" className="font-display text-lg font-bold">{c.peopleTitle}</h2>
+            <p className="text-sm text-muted">{c.peopleText}</p>
+            <ul className="mt-4 divide-y divide-border">
               {mentors.map((u) => (
-                <li key={u.id} className="flex items-center gap-3">
-                  <Avatar name={u.name} color={u.color} />
+                <li key={u.id} className="flex items-center gap-3 py-3">
+                  <Avatar name={u.name} color={u.color} src={userAvatar(u.id)} />
                   <div className="min-w-0 flex-1">
                     <Link href={`/pessoas/${u.id}`} className="block truncate text-sm font-semibold hover:underline">{u.name}</Link>
                     <p className="truncate text-xs text-muted">{t.labels.area[u.area]}, {u.base}</p>
                   </div>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    aria-label={`${c.sendMessage}: ${u.name}`}
-                    onClick={() => router.push(`/conversas?c=${startConversation(u.id)}`)}
-                  >
+                  <Button variant="ghost" size="sm" aria-label={`${c.sendMessage}: ${u.name}`} onClick={() => router.push(`/conversas?c=${startConversation(u.id)}`)}>
                     {t.common.send}
                   </Button>
                 </li>
               ))}
             </ul>
-            <div className="mt-3"><Badge tone="primary">{c.mentor}</Badge></div>
-          </Card>
+          </section>
+          <section aria-labelledby="mod-title" className="border-t border-border pt-6">
+            <h2 id="mod-title" className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="h-4 w-4 text-primary" aria-hidden />{c.moderationTitle}</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.moderationText}</p>
+            <Link href="/seguranca#regras" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold text-primary hover:underline">{c.rulesLink}</Link>
+          </section>
         </aside>
       </div>
-
     </div>
-  );
-}
-
-function Composer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { t, l, locale } = useI18n();
-  const { addPost } = useStore();
-  const toast = useToast();
-  const c = t.community;
-  const [type, setType] = useState<PostType>("question");
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
-  const [category, setCategory] = useState<PostCategory>("planning");
-  const [lang, setLang] = useState<LanguageCode>(locale);
-  const [dest, setDest] = useState("");
-  const [errors, setErrors] = useState<{ title?: string; body?: string }>({});
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => { if (open) setLang(locale); }, [open, locale]);
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const errs = { title: title.trim().length < 8 ? c.errorTitle : undefined, body: body.trim().length < 20 ? c.errorBody : undefined };
-    setErrors(errs);
-    if (errs.title || errs.body) return;
-    setLoading(true);
-    const flagged = needsModeration(`${title} ${body}`);
-    setTimeout(() => {
-      addPost({ type, title: title.trim(), body: body.trim(), category, lang, destinationId: dest || undefined, pendingReview: flagged });
-      if (flagged) toast(c.moderation, "info");
-      setLoading(false);
-      setTitle(""); setBody(""); setDest("");
-      onClose();
-    }, 400);
-  };
-
-  return (
-    !open ? null : (
-    <Card as="section" aria-labelledby="composer-title" className="mb-6 p-5 sm:p-6">
-      <h2 id="composer-title" className="mb-4 text-lg font-semibold">{c.formTitle}</h2>
-      <form id="composer" onSubmit={submit} className="space-y-4" noValidate>
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium">{c.type}</legend>
-          <div className="flex gap-2">
-            {(["question", "story"] as const).map((x) => (
-              <label key={x} className={cn("flex-1 cursor-pointer rounded-xl border px-3 py-2.5 text-center text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary", type === x ? "border-primary bg-primary-soft text-primary" : "border-border")}>
-                <input type="radio" name="ptype" className="sr-only" checked={type === x} onChange={() => setType(x)} />
-                {t.labels.postType[x]}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <Field label={c.postTitle} error={errors.title}>
-          {(f) => <Input {...f} autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={c.postTitlePlaceholder} maxLength={120} />}
-        </Field>
-        <Field label={c.body} error={errors.body} hint={`${body.length}/1500 ${t.common.character}`}>
-          {(f) => <Textarea {...f} value={body} onChange={(e) => setBody(e.target.value)} placeholder={c.bodyPlaceholder} maxLength={1500} className="min-h-[140px]" />}
-        </Field>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Field label={c.category}>
-            {(f) => <Select {...f} value={category} onChange={(e) => setCategory(e.target.value as PostCategory)}>{categories.map((x) => <option key={x} value={x}>{t.labels.postCategory[x]}</option>)}</Select>}
-          </Field>
-          <Field label={c.language}>
-            {(f) => <Select {...f} value={lang} onChange={(e) => setLang(e.target.value as LanguageCode)}>{langs.map((x) => <option key={x} value={x}>{t.labels.lang[x]}</option>)}</Select>}
-          </Field>
-          <Field label={c.destination} optional={t.common.optional}>
-            {(f) => (
-              <Select {...f} value={dest} onChange={(e) => setDest(e.target.value)}>
-                <option value="">{c.noDestination}</option>
-                {destinations.map((d) => <option key={d.id} value={d.id}>{l(d.city)}</option>)}
-              </Select>
-            )}
-          </Field>
-        </div>
-        <p className="flex items-center gap-1.5 text-xs text-muted">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-          {c.rulesNote} <Link href="/seguranca#regras" className="font-medium text-primary hover:underline" onClick={onClose}>{c.rulesLink}</Link>.
-        </p>
-        <div className="flex justify-end gap-2 border-t border-border pt-4">
-          <Button variant="ghost" onClick={onClose}>{t.common.cancel}</Button>
-          <Button type="submit" loading={loading}>{c.publish}</Button>
-        </div>
-      </form>
-    </Card>
-    )
   );
 }
 

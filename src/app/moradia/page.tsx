@@ -8,6 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { Photo } from "@/components/ui/Photo";
+import { photos, unsplash } from "@/data/photos";
 import { PillarNav } from "@/components/layout/PillarNav";
 import { CardSkeletonGrid, EmptyState, ErrorState } from "@/components/ui/States";
 import { housingTopics, type HousingTopic } from "@/data/content";
@@ -58,27 +61,31 @@ export default function HousingPage() {
       <PageHeader title={hs.title} subtitle={hs.subtitle} />
 
       <section aria-labelledby="topics-title">
-        <h2 id="topics-title" className="text-lg font-semibold">{hs.topicsTitle}</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 id="topics-title" className="text-title-2">{hs.topicsTitle}</h2>
+        <Reveal as="ul" stagger={0.05} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {housingTopics.map((topic) => {
             const Icon = topicIcons[topic.icon];
+            const photo = photos.housing[topic.id];
             return (
-              <li key={topic.id} className="rounded-2xl border border-border bg-surface p-4">
-                <h3 className="flex items-center gap-2 font-semibold"><Icon className="h-4 w-4 text-primary" aria-hidden />{l(topic.title)}</h3>
-                <p className="mt-2 text-sm text-muted">{l(topic.text)}</p>
-                <p className="mt-2 border-t border-border pt-2 text-xs"><span className="font-semibold">{t.common.tip}:</span> {l(topic.check)}</p>
-              </li>
+              <RevealItem as="li" key={topic.id} className="group">
+                <Photo src={photo ? unsplash(photo.src, 700) : undefined} alt={photo?.alt ?? ""} zoom className="aspect-[16/9] w-full rounded-xl" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+                <div className="pt-3">
+                  <h3 className="flex items-center gap-2 font-bold"><Icon className="h-4 w-4 text-primary" aria-hidden />{l(topic.title)}</h3>
+                  <p className="mt-2 text-sm text-muted">{l(topic.text)}</p>
+                  <p className="mt-2 text-xs text-muted"><span className="font-semibold">{t.common.tip}:</span> {l(topic.check)}</p>
+                </div>
+              </RevealItem>
             );
           })}
-        </ul>
+        </Reveal>
       </section>
 
       <section aria-labelledby="dest-title" className="mt-12">
-        <h2 id="dest-title" className="text-lg font-semibold">{hs.destinationsTitle}</h2>
+        <h2 id="dest-title" className="text-title-2">{hs.destinationsTitle}</h2>
         <p className="text-sm text-muted">{hs.destinationsText}</p>
         <Notice tone="demo" title={t.common.demoData} className="mt-4">{hs.demoNotice}</Notice>
 
-        <form role="search" aria-label={t.common.filters} onSubmit={(e) => e.preventDefault()} className="mt-4 grid gap-3 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-5">
+        <form role="search" aria-label={t.common.filters} onSubmit={(e) => e.preventDefault()} className="mt-6 grid grid-cols-2 gap-3 border-y border-border py-4 lg:grid-cols-5">
           <FilterSelect id="h-region" label={hs.filters.region} value={region} onChange={setRegion} options={regions.map((r) => ({ value: r, label: t.labels.region[r] }))} />
           <FilterSelect id="h-cost" label={hs.filters.maxCost} value={maxCost} onChange={setMaxCost} anyLabel={hs.filters.noLimit} options={costSteps.map((c) => ({ value: String(c), label: formatMoney(c, "BRL") }))} />
           <FilterSelect id="h-conn" label={hs.filters.minConnectivity} value={minConn} onChange={setMinConn} options={connSteps.map((c) => ({ value: String(c), label: `${c}+` }))} />
@@ -109,9 +116,11 @@ export default function HousingPage() {
               { key: "abroad", list: results.filter((d) => d.region !== "brazil"), title: hs.abroadTitle, text: hs.abroadText },
             ].filter((g) => g.list.length > 0).map((g) => (
               <section key={g.key} aria-labelledby={`dest-${g.key}`}>
-                <h3 id={`dest-${g.key}`} className="text-base font-semibold">{g.title}</h3>
+                <h3 id={`dest-${g.key}`} className="text-xl font-bold">{g.title}</h3>
                 <p className="mb-3 text-sm text-muted">{g.text}</p>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{g.list.map((d) => <DestinationCard key={d.id} destination={d} />)}</div>
+                <Reveal key={`${g.key}-${g.list.length}-${sort}`} stagger={0.06} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {g.list.map((d) => <RevealItem key={d.id} className="flex [&>*]:w-full"><DestinationCard destination={d} /></RevealItem>)}
+                </Reveal>
               </section>
             ))}
           </div>

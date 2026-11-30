@@ -63,7 +63,7 @@ export function Modal({ open, onClose, title, description, children, footer, clo
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         className={cn(
-          "relative flex max-h-[85vh] w-full animate-fade-in flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-lift",
+          "relative flex max-h-[85vh] w-full animate-fade-in flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-lift",
           { sm: "max-w-md", md: "max-w-lg", lg: "max-w-2xl" }[size],
         )}
       >

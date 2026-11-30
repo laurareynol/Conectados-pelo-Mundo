@@ -31,7 +31,7 @@ export function JobCard({ job, compact }: { job: Job; compact?: boolean }) {
   const salary = useSalary();
   const title = l(job.title);
   return (
-    <article className={cn("group relative flex flex-col rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors duration-150 hover:border-primary", compact && "p-4")}>
+    <article className={cn("group relative flex flex-col rounded-xl border border-border bg-surface p-5 shadow-card transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift", compact && "p-4")}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap gap-1.5">
@@ -39,7 +39,7 @@ export function JobCard({ job, compact }: { job: Job; compact?: boolean }) {
             {job.verified ? <VerifiedBadge /> : <Badge title={t.work.unverifiedHint}>{t.work.unverified}</Badge>}
           </div>
           <h3 className="font-semibold leading-snug">
-            <Link href={`/trabalho/${job.id}`} className="after:absolute after:inset-0 after:rounded-2xl focus:outline-none">
+            <Link href={`/trabalho/${job.id}`} className="after:absolute after:inset-0 after:rounded-xl focus:outline-none">
               {title}
             </Link>
           </h3>

@@ -1,122 +1,74 @@
 "use client";
 
-import { Bookmark, Menu, Search, ShieldCheck } from "lucide-react";
+import { Menu, Search } from "lucide-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
-import { useStore } from "@/store/AppStore";
-import { Avatar } from "../ui/Avatar";
-import { Modal } from "../ui/Modal";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useSession } from "@/store/AppStore";
+import { LinkButton } from "../ui/Button";
 import { Logo } from "./Logo";
-import { isActive, navItems, safetyItem, secondaryNav } from "./nav";
+import { MobileMenu } from "./MobileMenu";
+import { isActive, navItems, publicNav, safetyItem } from "./nav";
+import { PreferencesMenu } from "./PreferencesMenu";
 import { SearchDialog } from "./SearchDialog";
-import { ThemeToggle } from "./ThemeToggle";
+import { UserMenu } from "./UserMenu";
 
 export function Header() {
   const { t } = useI18n();
-  const { state } = useStore();
+  const { signedIn } = useSession();
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearchOpen(true); }
     };
+    // A borda e a sombra só aparecem depois que a página rola.
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("scroll", onScroll); };
   }, []);
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
-  const profile = state.profile;
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  // Dois momentos: visitante vê a apresentação do produto; quem entrou vê o app.
+  const items = signedIn ? [...navItems(t), safetyItem(t)] : publicNav(t);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg">
-      <div className="container flex h-16 items-center gap-4">
-        <Logo label={`${t.common.appName} — ${t.nav.home}`} />
+    <header className={cn("sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-200", scrolled ? "border-b border-border bg-bg/95 shadow-card" : "border-b border-transparent bg-bg")}>
+      <div className={cn("container flex items-center gap-4 transition-[height] duration-200", scrolled ? "h-14" : "h-16")}>
+        <Logo label={`${t.common.appName}, ${t.nav.home}`} href={signedIn ? "/painel" : "/"} />
 
-        <nav aria-label={t.nav.mainNav} className="ml-4 hidden flex-1 lg:block">
-          <ul className="flex items-center gap-1">
-            {navItems(t).map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(pathname, item.href, item.match) ? "page" : undefined}
-                  className={cn(
-                    "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    isActive(pathname, item.href, item.match) ? "bg-primary-soft text-primary" : "text-muted hover:bg-surface-2 hover:text-fg",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li aria-hidden className="mx-1 h-5 w-px bg-border" />
-            <li>
-              <Link
-                href="/seguranca"
-                aria-current={isActive(pathname, "/seguranca") ? "page" : undefined}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  isActive(pathname, "/seguranca") ? "bg-accent-soft text-accent" : "text-accent hover:bg-accent-soft",
-                )}
-              >
-                <ShieldCheck className="h-4 w-4" aria-hidden />
-                {t.nav.safety}
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="ml-auto flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="hidden h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm text-muted hover:text-fg md:inline-flex"
-            aria-label={t.search.open}
-          >
-            <Search className="h-4 w-4" aria-hidden />
-            <span className="hidden xl:inline">{t.common.search}</span>
-            <kbd className="hidden rounded border border-border px-1.5 text-[11px] xl:inline">Ctrl K</kbd>
-          </button>
-          <button type="button" onClick={() => setSearchOpen(true)} className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-muted hover:bg-surface-2 md:hidden" aria-label={t.search.open}>
-            <Search className="h-5 w-5" aria-hidden />
-          </button>
-          <div className="hidden sm:block"><LanguageSwitcher /></div>
-          <ThemeToggle />
-          <Link href="/salvos" className="relative hidden h-10 w-10 items-center justify-center rounded-xl text-muted hover:bg-surface-2 hover:text-fg sm:inline-flex" aria-label={`${t.nav.saved} (${state.saved.length})`} title={t.nav.saved}>
-            <Bookmark className="h-5 w-5" aria-hidden />
-            {state.saved.length > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-fg" aria-hidden>
-                {state.saved.length}
-              </span>
-            )}
-          </Link>
-          <Link href="/perfil" className="hidden rounded-full sm:block" aria-label={t.nav.profile} title={t.nav.profile}>
-            <Avatar name={profile?.name || t.common.you} color={profile?.avatarColor ?? "#6B7280"} src={profile?.avatar} size="sm" />
-          </Link>
-          <button type="button" onClick={() => setMenuOpen(true)} className="inline-flex h-10 w-10 items-center justify-center rounded-xl hover:bg-surface-2 lg:hidden" aria-label={t.nav.menu} aria-expanded={menuOpen}>
-            <Menu className="h-5 w-5" aria-hidden />
-          </button>
-        </div>
-      </div>
-
-      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
-
-      <Modal open={menuOpen} onClose={() => setMenuOpen(false)} title={t.nav.menu} closeLabel={t.common.close} size="sm" position="top">
-        <nav aria-label={t.nav.mainNav}>
-          <ul className="space-y-1">
-            {[{ href: "/", label: t.nav.home, icon: null }, ...navItems(t), safetyItem(t), ...secondaryNav(t)].map((item) => {
-              const Icon = item.icon;
-              const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href, "match" in item ? (item.match as string[]) : []);
+        {/* Navegação: a pílula desliza até a aba ativa */}
+        <nav aria-label={t.nav.mainNav} className="ml-2 hidden flex-1 justify-center lg:flex">
+          <ul className="flex items-center gap-0.5 rounded-full bg-surface-2/70 p-1">
+            {items.map((item) => {
+              const active = !item.href.startsWith("/#") && isActive(pathname, item.href, item.match);
               return (
-                <li key={item.href}>
-                  <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium", active ? "bg-primary-soft text-primary" : "hover:bg-surface-2")}>
-                    {Icon ? <Icon className="h-5 w-5" aria-hidden /> : <span className="h-5 w-5" />}
+                <li key={item.href} className="relative">
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-full bg-surface shadow-card"
+                      transition={{ type: "spring", stiffness: 480, damping: 38 }}
+                    />
+                  )}
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative block whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150",
+                      active ? "text-primary" : "text-fg/70 hover:text-fg",
+                    )}
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -124,8 +76,37 @@ export function Header() {
             })}
           </ul>
         </nav>
-        <div className="mt-4 border-t border-border pt-4"><LanguageSwitcher variant="full" /></div>
-      </Modal>
+
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="hidden h-10 items-center gap-2 rounded-lg px-2.5 text-sm text-fg/80 transition-colors hover:bg-surface-2 hover:text-fg md:inline-flex"
+            aria-label={t.search.open}
+          >
+            <Search className="h-4 w-4" aria-hidden />
+            <kbd className="hidden rounded border border-border px-1.5 text-[11px] text-muted xl:inline">Ctrl K</kbd>
+          </button>
+          <button type="button" onClick={() => setSearchOpen(true)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-fg/80 hover:bg-surface-2 md:hidden" aria-label={t.search.open}>
+            <Search className="h-5 w-5" aria-hidden />
+          </button>
+          <div className="hidden lg:block"><PreferencesMenu /></div>
+          {signedIn ? (
+            <div className="hidden sm:block"><UserMenu /></div>
+          ) : (
+            <div className="flex items-center gap-1">
+              <LinkButton href="/entrar" variant="ghost" size="sm" className="hidden sm:inline-flex">{t.auth.signIn}</LinkButton>
+              <LinkButton href="/onboarding" variant="accent" size="sm">{t.auth.signUp}</LinkButton>
+            </div>
+          )}
+          <button type="button" onClick={() => setMenuOpen(true)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-surface-2 lg:hidden" aria-label={t.nav.menu} aria-expanded={menuOpen}>
+            <Menu className="h-6 w-6" aria-hidden />
+          </button>
+        </div>
+      </div>
+
+      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <MobileMenu open={menuOpen} onClose={closeMenu} />
     </header>
   );
 }

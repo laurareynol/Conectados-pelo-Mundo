@@ -1,10 +1,13 @@
 "use client";
 
 import { Check, ChevronDown, Pencil, Plus, RotateCcw, Scale, Trash2 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { NextStep } from "@/components/features/NextStep";
+import { nextTasks } from "@/lib/recommendations";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Section } from "@/components/ui/Card";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
@@ -17,6 +20,7 @@ import { getTemplate } from "@/data/planner";
 import type { Priority, TaskCategory } from "@/data/types";
 import { useI18n } from "@/i18n/I18nProvider";
 import { taskTitle } from "@/lib/planner";
+import { useCelebrate } from "@/lib/useCelebrate";
 import { cn } from "@/lib/utils";
 import { usePlannerProgress, useStore } from "@/store/AppStore";
 import type { PlannerTask } from "@/store/types";
@@ -41,6 +45,9 @@ export default function PlannerPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
 
+  // Nana aponta o próximo passo e comemora quando uma tarefa é concluída.
+  const celebrate = useCelebrate(progress.done, hydrated);
+
   useEffect(() => {
     if (!hydrated) return;
     const hash = window.location.hash.replace("#task-", "");
@@ -63,7 +70,6 @@ export default function PlannerPage() {
     const task = addTask(newTitle.trim(), newCategory, newPriority);
     setNewTitle("");
     setAddError(null);
-    toast(p.addedToast);
     setOpenId(task.id);
   };
 
@@ -80,20 +86,30 @@ export default function PlannerPage() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0">
-          <Card className="p-5">
+          <Section className="p-5">
             {hydrated ? (
               <>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-display text-2xl font-bold">{fmt(p.progress, { percent: progress.percent })}</p>
+                  <p className="font-display text-title-2">{fmt(p.progress, { percent: progress.percent })}</p>
                   <p className="text-sm text-muted">{fmt(t.dashboard.tasksDone, { done: progress.done, total: progress.total })}</p>
                 </div>
                 <Progress className="mt-3 h-3" value={progress.percent} label={fmt(p.progress, { percent: progress.percent })} tone={progress.percent === 100 ? "success" : "primary"} />
-                {progress.percent === 100 && <p className="mt-3 text-sm font-medium text-success">{p.allDone}</p>}
+                {/* A Nana aponta para a próxima tarefa; clicar abre a tarefa na lista. */}
+                <NextStep
+                  task={nextTasks(state.planner, state.profile, 1)[0]}
+                  celebrate={celebrate}
+                  className="mt-5 border-t border-border pt-4"
+                  onSelect={(task) => {
+                    setStatus("all");
+                    setOpenId(task.id);
+                    setTimeout(() => document.getElementById(`task-${task.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+                  }}
+                />
               </>
             ) : (
-              <Skeleton className="h-14" />
+              <Skeleton className="h-14 w-full" />
             )}
-          </Card>
+          </Section>
 
           <div className="mt-4 flex flex-wrap items-end gap-3" role="group" aria-label={t.common.filters}>
             <div role="radiogroup" aria-label={p.status} className="inline-flex rounded-xl border border-border bg-surface p-1">
@@ -132,17 +148,19 @@ export default function PlannerPage() {
             ) : filtered.length === 0 ? (
               <EmptyState title={p.emptyFiltered} text={p.emptyFilteredText} />
             ) : (
-              <ul className="space-y-2">
-                {filtered.map((task) => (
-                  <TaskItem key={task.id} task={task} open={openId === task.id} onToggleOpen={() => setOpenId(openId === task.id ? null : task.id)} />
-                ))}
+              <ul className="border-t border-border">
+                <AnimatePresence initial={false}>
+                  {filtered.map((task) => (
+                    <TaskItem key={task.id} task={task} open={openId === task.id} onToggleOpen={() => setOpenId(openId === task.id ? null : task.id)} />
+                  ))}
+                </AnimatePresence>
               </ul>
             )}
           </div>
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <Card as="section" aria-labelledby="add-title" className="p-5">
+          <Section as="section" aria-labelledby="add-title" className="p-5">
             <h2 id="add-title" className="font-semibold">{p.addTitle}</h2>
             <form onSubmit={submitNew} className="mt-3 space-y-3" noValidate>
               <Field label={p.addLabel} error={addError}>
@@ -166,7 +184,7 @@ export default function PlannerPage() {
               </div>
               <Button type="submit" className="w-full"><Plus className="h-4 w-4" aria-hidden />{p.addButton}</Button>
             </form>
-          </Card>
+          </Section>
           <Notice tone="safety" title={t.common.tip}>{p.tip}</Notice>
           {hydrated && <p className="px-1 text-sm text-muted">{fmt(p.remaining, { n: progress.total - progress.done })}</p>}
         </aside>
@@ -209,27 +227,41 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
   };
 
   return (
-    <li id={`task-${task.id}`} className={cn("scroll-mt-24 rounded-2xl border bg-surface transition-colors", task.done ? "border-success/30" : "border-border")}>
-      <div className="flex items-center gap-3 p-3 sm:p-4">
+    <motion.li
+      layout="position"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, x: -16, transition: { duration: 0.15 } }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      id={`task-${task.id}`}
+      className="scroll-mt-24 border-b border-border"
+    >
+      <div className="flex items-center gap-3 py-3 sm:py-4">
         <button
           type="button"
           role="checkbox"
           aria-checked={task.done}
           aria-label={fmt(p.markDone, { task: title })}
           onClick={() => toggleTask(task.id)}
-          className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition-colors", task.done ? "border-success bg-success text-white dark:text-bg" : "border-border hover:border-primary")}
+          className={cn("relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 before:absolute before:-inset-2 before:content-[''] transition-colors duration-200 active:scale-90", task.done ? "border-success bg-success text-white dark:text-bg" : "border-border hover:border-primary")}
         >
-          {task.done && <Check className="h-4 w-4" strokeWidth={3} aria-hidden />}
+          <AnimatePresence>
+            {task.done && (
+              <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 20 }}>
+                <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+              </motion.span>
+            )}
+          </AnimatePresence>
         </button>
         <div className="min-w-0 flex-1">
           <p className={cn("text-sm font-medium sm:text-[15px]", task.done && "text-muted line-through")}>{title}</p>
-          <div className="mt-1 flex flex-wrap gap-1.5">
-            <Badge>{t.labels.priority[task.priority]}</Badge>
-            <Badge>{t.labels.taskCategory[task.category]}</Badge>
-            {task.custom && <Badge>{p.customBadge}</Badge>}
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+            <span>{t.labels.priority[task.priority]}</span>
+            <span>{t.labels.taskCategory[task.category]}</span>
+            {task.custom && <span>{p.customBadge}</span>}
+            {task.notes && <span>{p.notes}</span>}
             {tpl?.sensitive && <Badge tone="warning"><Scale className="h-3 w-3" aria-hidden />{t.common.important}</Badge>}
-            {task.notes && <Badge>{p.notes}</Badge>}
-          </div>
+          </p>
         </div>
         <button type="button" onClick={onToggleOpen} aria-expanded={open} aria-controls={panelId} className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:bg-surface-2 hover:text-fg">
           <span className="hidden sm:inline">{open ? p.hideDetails : p.showDetails}</span>
@@ -238,8 +270,17 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
         </button>
       </div>
 
+      <AnimatePresence initial={false}>
       {open && (
-        <div id={panelId} className="animate-fade-in space-y-4 border-t border-border p-4">
+        <motion.div
+          key="panel"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden"
+        >
+        <div id={panelId} className="space-y-4 pb-5 pl-10">
           {tpl && (
             <div>
               <p className="text-sm font-semibold">{p.whyMatters}</p>
@@ -281,7 +322,9 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
             </div>
           </div>
         </div>
+        </motion.div>
       )}
-    </li>
+      </AnimatePresence>
+    </motion.li>
   );
 }

@@ -26,13 +26,13 @@ export function SaveButton({ type, id, label, withText, className }: { type: Sav
         toggleSaved(type, id);
       }}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-xl text-sm font-medium transition-colors",
+        "inline-flex items-center gap-1.5 rounded-lg text-sm font-medium transition-colors",
         withText ? "h-10 border border-border px-3" : "h-9 w-9 justify-center",
         saved ? "bg-primary-soft text-primary" : "text-muted hover:bg-surface-2 hover:text-fg",
         className,
       )}
     >
-      <Icon className={cn("h-[18px] w-[18px]", saved && "fill-primary/20")} aria-hidden />
+      <Icon key={String(saved)} className={cn("h-[18px] w-[18px]", saved && "animate-pop fill-primary/20")} aria-hidden />
       {withText && <span>{saved ? t.common.saved : t.common.save}</span>}
     </button>
   );
