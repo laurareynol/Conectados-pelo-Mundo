@@ -50,7 +50,7 @@ export const photos = {
     work: { src: u("1777913308049-a2c79af7380a"), alt: "Notebook e celular sobre uma mesa de madeira numa varanda com vista para montanhas", credit: "Marc Wieland", page: "https://unsplash.com/photos/laptop-and-phone-on-a-wooden-table-with-mountain-view-KmlLo59qBJ4" },
     housing: { src: u("1505819244306-ef53954f9648"), alt: "Sobrados coloridos com sacadas numa rua inclinada de Lisboa", credit: "Hugo Sousa", page: "https://unsplash.com/photos/colorful-residential-buildings-in-lisbon-m7_lccaGaYA" },
     community: { src: u("1621112904887-419379ce6824"), alt: "Grupo reunido num jantar ao ar livre, sob varais de luzes, sentado em mantas", credit: "Considerate Agency", page: "https://unsplash.com/photos/outdoor-dinner-party-with-oud-UrzN-8K1PCE" },
-    travel: { src: u("1654355229863-95a8a7a779dd"), alt: "Mulher sentada na areia da praia com notebook e mala colorida, falando ao celular diante do mar", credit: "Anastasiia Nelen", page: "https://unsplash.com/photos/a-person-sitting-on-a-beach-with-a-suitcase-and-a-laptop-Y7AwRJmfC0I" },
+    travel: { src: u("1652088241116-5faf85b6c6aa"), alt: "Mulher de óculos escuros trabalhando no notebook numa varanda cercada de palmeiras, em Çıralı, na Turquia", credit: "Aleh Tsikhanau", page: "https://unsplash.com/photos/a-person-using-a-laptop-KfnUVCCTDDI" },
   } satisfies Record<string, PhotoRef>,
   // Chaves = id do perfil fictício em src/data/users.ts
   avatars: {
