@@ -155,7 +155,6 @@ const en: Dictionary = {
     title: "Your first trip while working, with your feet on the ground.",
     subtitle:
       "Plan your first trip working remotely: organize each step, find remote jobs, see what it costs to live in each destination and talk to people who have done it.",
-    principles: "Free, in Portuguese, with sources shown, and no contract or payment intermediation.",
     ctaPrimary: "Start my plan",
     ctaSecondary: "Explore the platform",
     previewTitle: "Your plan starts like this",

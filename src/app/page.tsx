@@ -112,9 +112,6 @@ export default function HomePage() {
                 {h.ctaSecondary}
               </LinkButton>
             </RevealItem>
-            <RevealItem as="div">
-              <p className="mt-6 max-w-md text-sm text-muted">{h.principles}</p>
-            </RevealItem>
           </Reveal>
 
           <HeroVisual />

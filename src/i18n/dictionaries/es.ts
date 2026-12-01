@@ -155,7 +155,6 @@ const es: Dictionary = {
     title: "Tu primer viaje trabajando, con los pies en la tierra.",
     subtitle:
       "Planifica tu primer viaje trabajando a distancia: organiza cada etapa, encuentra vacantes remotas, mira cuánto cuesta vivir en cada destino y conversa con quienes ya lo hicieron.",
-    principles: "Gratuito, en portugués, con las fuentes indicadas y sin intermediar contratos ni pagos.",
     ctaPrimary: "Empezar mi planificación",
     ctaSecondary: "Explorar la plataforma",
     previewTitle: "Tu plan empieza así",
