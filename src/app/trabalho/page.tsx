@@ -27,7 +27,6 @@ const contracts: ContractType[] = ["clt", "pj", "freelancer", "international", "
 const langs: LanguageCode[] = ["pt", "en", "es"];
 const tzs: TzGroup[] = ["americas", "europeAfrica", "asiaPacific", "flexible"];
 const levels: JobLevel[] = ["junior", "mid", "senior"];
-const modalities: Modality[] = ["anywhere", "timezone", "async", "country"];
 const regions: Region[] = ["brazil", "latam", "northAmerica", "europe", "asia", "global"];
 
 interface Filters { q: string; area: JobArea | ""; contract: ContractType | ""; language: LanguageCode | ""; tz: TzGroup | ""; level: JobLevel | ""; modality: Modality | ""; region: Region | "" }
@@ -112,7 +111,6 @@ function WorkPageInner() {
             <FilterSelect id="f-lang" label={w.filters.language} value={filters.language} onChange={(v) => set("language", v)} options={opts(langs, t.labels.lang)} />
             <FilterSelect id="f-tz" label={w.filters.timezone} value={filters.tz} onChange={(v) => set("tz", v)} options={opts(tzs, t.labels.tzGroup)} />
             <FilterSelect id="f-level" label={w.filters.level} value={filters.level} onChange={(v) => set("level", v)} options={opts(levels, t.labels.level)} />
-            <FilterSelect id="f-mod" label={w.filters.modality} value={filters.modality} onChange={(v) => set("modality", v)} options={opts(modalities, t.labels.modality)} />
             <FilterSelect id="f-region" label={w.filters.region} value={filters.region} onChange={(v) => set("region", v)} options={opts(regions, t.labels.region)} />
             <Button variant="ghost" size="sm" className="w-full" onClick={() => setFilters(empty)} disabled={activeCount === 0}>{t.common.clearFilters}</Button>
           </form>
