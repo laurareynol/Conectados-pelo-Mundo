@@ -132,12 +132,12 @@ export default function DashboardPage() {
 
         {/* Checklist por área */}
         <Section as="section" aria-labelledby="checklist-title" className="p-5">
-          <CardHeader id="checklist-title" title={d.checklistTitle} description={d.checklistText} />
+          <CardHeader id="checklist-title" title={d.checklistTitle} description={d.checklistText} action={<Link href="/planejador" className="text-sm font-medium text-primary hover:underline">{d.checklistOpen}</Link>} />
           <ul className="mt-4 space-y-2.5">
             {byCategory.map(({ c, done, total }) => (
               <li key={c}>
-                <div className="mb-1 flex justify-between text-xs"><span>{t.labels.taskCategory[c]}</span><span className="tabular-nums text-muted">{done}/{total}</span></div>
-                <Progress value={(done / total) * 100} label={`${t.labels.taskCategory[c]}: ${done}/${total}`} tone={done === total ? "success" : "primary"} className="h-1.5" />
+                <div className="mb-1 flex justify-between text-xs"><span>{t.labels.taskCategory[c]}</span><span className="tabular-nums text-muted">{done} {d.checklistOf} {total}</span></div>
+                <Progress value={(done / total) * 100} label={`${t.labels.taskCategory[c]}: ${done} ${d.checklistOf} ${total}`} tone={done === total ? "success" : "primary"} className="h-1.5" />
               </li>
             ))}
           </ul>
