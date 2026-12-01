@@ -50,7 +50,7 @@ export const photos = {
     work: { src: u("1777913308049-a2c79af7380a"), alt: "Notebook e celular sobre uma mesa de madeira numa varanda com vista para montanhas", credit: "Marc Wieland", page: "https://unsplash.com/photos/laptop-and-phone-on-a-wooden-table-with-mountain-view-KmlLo59qBJ4" },
     housing: { src: u("1505819244306-ef53954f9648"), alt: "Sobrados coloridos com sacadas numa rua inclinada de Lisboa", credit: "Hugo Sousa", page: "https://unsplash.com/photos/colorful-residential-buildings-in-lisbon-m7_lccaGaYA" },
     community: { src: u("1621112904887-419379ce6824"), alt: "Grupo reunido num jantar ao ar livre, sob varais de luzes, sentado em mantas", credit: "Considerate Agency", page: "https://unsplash.com/photos/outdoor-dinner-party-with-oud-UrzN-8K1PCE" },
-    travel: { src: u("1647531207181-5dd20188ec02"), alt: "Pessoa sentada à janela de um trem, olhando montanhas e um lago", credit: "Andrew Spencer", page: "https://unsplash.com/photos/a-woman-sitting-on-a-train-looking-out-the-window-5ersCxJuXI4" },
+    travel: { src: u("1626964799839-aadc2fc1e738"), alt: "Mulher de casaco claro olha o Pão de Açúcar, no Rio de Janeiro, numa manhã de névoa", credit: "Thiago Rocha", page: "https://unsplash.com/photos/woman-in-white-coat-standing-on-rock-formation-near-body-of-water-during-daytime-pnfiRyhfq00" },
   } satisfies Record<string, PhotoRef>,
   // Chaves = id do perfil fictício em src/data/users.ts
   avatars: {
