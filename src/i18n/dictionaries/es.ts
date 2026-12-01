@@ -181,8 +181,8 @@ const es: Dictionary = {
       safety: { title: "Seguridad y confianza", text: "Cómo evitar estafas, evaluar anuncios y mantener una red de apoyo." },
     },
     dimensionsNote: "El bienestar (rutina, huso horario y salud) atraviesa todos estos puntos.",
-    pillarsTitle: "Cuatro áreas para organizar la transición",
-    pillarsText: "Las cuatro usan el mismo perfil: lo que respondes en el registro cambia las tareas, vacantes y destinos sugeridos.",
+    pillarsTitle: "Todo lo que necesitas para prepararte",
+    pillarsText: "Planificación, trabajo, vivienda y comunidad. Al crear tu cuenta, recibes sugerencias de tareas, vacantes y destinos según tu momento.",
     pillars: {
       planning: { title: "Planificar", text: "Checklist de 12 tareas con prioridades, notas y progreso guardado.", cta: "Abrir planificador" },
       work: { title: "Trabajo remoto", text: "Vacantes con filtros, fuente indicada y guía de contratación.", cta: "Ver oportunidades" },

@@ -181,8 +181,8 @@ const en: Dictionary = {
       safety: { title: "Safety and trust", text: "How to avoid scams, evaluate listings and keep a support network." },
     },
     dimensionsNote: "Well-being (routine, time zone and health) runs through all of these.",
-    pillarsTitle: "Four areas to organize the transition",
-    pillarsText: "All four use the same profile: your sign-up answers change the suggested tasks, jobs and destinations.",
+    pillarsTitle: "Everything you need to get ready",
+    pillarsText: "Planning, work, housing and community. When you create your account, you get task, job and destination suggestions that fit where you are.",
     pillars: {
       planning: { title: "Plan", text: "A 12-task checklist with priorities, notes and saved progress.", cta: "Open planner" },
       work: { title: "Remote work", text: "Jobs with filters, sources shown and a contract guide.", cta: "See opportunities" },

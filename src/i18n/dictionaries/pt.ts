@@ -184,8 +184,8 @@ const pt = {
       safety: { title: "Segurança e confiança", text: "Como evitar golpes, avaliar anúncios e manter uma rede de apoio." },
     },
     dimensionsNote: "O bem-estar (rotina, fuso horário e saúde) atravessa todos esses pontos.",
-    pillarsTitle: "Quatro áreas para organizar a transição",
-    pillarsText: "As quatro usam o mesmo perfil: o que você responde no cadastro muda as tarefas, as vagas e os destinos sugeridos.",
+    pillarsTitle: "Tudo o que você precisa para se preparar",
+    pillarsText: "Planejamento, trabalho, moradia e comunidade. Ao criar sua conta, você recebe sugestões de tarefas, vagas e destinos de acordo com o seu momento.",
     pillars: {
       planning: { title: "Planejar", text: "Checklist de 12 tarefas com prioridades, anotações e progresso salvo.", cta: "Abrir planejador" },
       work: { title: "Trabalho remoto", text: "Vagas com filtros, fonte indicada e guia de contratação.", cta: "Ver oportunidades" },
