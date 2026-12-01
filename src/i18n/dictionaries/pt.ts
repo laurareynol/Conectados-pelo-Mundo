@@ -157,7 +157,7 @@ const pt = {
     eyebrow: "Para quem já trabalha remotamente ou quer chegar lá",
     title: "Sua primeira viagem trabalhando, com os pés no chão.",
     subtitle:
-      "Um checklist de 12 tarefas, vagas com a fonte indicada, custo e internet de cada destino e uma comunidade de quem já fez esse caminho.",
+      "Planeje sua primeira viagem trabalhando a distância: organize cada etapa, encontre vagas remotas, veja quanto custa viver em cada destino e converse com quem já fez isso.",
     principles: "Gratuito, em português, com as fontes indicadas e sem intermediar contratos ou pagamentos.",
     ctaPrimary: "Começar meu planejamento",
     ctaSecondary: "Explorar a plataforma",

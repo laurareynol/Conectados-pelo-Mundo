@@ -154,7 +154,7 @@ const es: Dictionary = {
     eyebrow: "Para quienes ya trabajan en remoto o quieren llegar allí",
     title: "Tu primer viaje trabajando, con los pies en la tierra.",
     subtitle:
-      "Una lista de 12 tareas, vacantes con la fuente indicada, costo e internet de cada destino y una comunidad de quienes ya recorrieron este camino.",
+      "Planifica tu primer viaje trabajando a distancia: organiza cada etapa, encuentra vacantes remotas, mira cuánto cuesta vivir en cada destino y conversa con quienes ya lo hicieron.",
     principles: "Gratuito, en portugués, con las fuentes indicadas y sin intermediar contratos ni pagos.",
     ctaPrimary: "Empezar mi planificación",
     ctaSecondary: "Explorar la plataforma",

@@ -154,7 +154,7 @@ const en: Dictionary = {
     eyebrow: "For people who already work remotely or want to get there",
     title: "Your first trip while working, with your feet on the ground.",
     subtitle:
-      "A 12-task checklist, jobs with their sources shown, cost and internet for each destination, and a community of people who have made the move.",
+      "Plan your first trip working remotely: organize each step, find remote jobs, see what it costs to live in each destination and talk to people who have done it.",
     principles: "Free, in Portuguese, with sources shown, and no contract or payment intermediation.",
     ctaPrimary: "Start my plan",
     ctaSecondary: "Explore the platform",
