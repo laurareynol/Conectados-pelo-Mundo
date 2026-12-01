@@ -26,7 +26,6 @@ const topicIcons: Record<HousingTopic["icon"], typeof Home> = {
 const regions: Region[] = ["brazil", "latam", "europe", "asia"];
 const housingTypes: HousingType[] = ["coliving", "longStay", "workExchange", "temporary", "apartment"];
 const costSteps = [4000, 5000, 6000, 8000, 10000];
-const connSteps = [70, 80, 85];
 
 export default function HousingPage() {
   const { t, l, fmt, formatMoney } = useI18n();
@@ -34,7 +33,6 @@ export default function HousingPage() {
   const state = useAsync(() => api.destinations.list(), []);
   const [region, setRegion] = useState<Region | "">("");
   const [maxCost, setMaxCost] = useState<string>("");
-  const [minConn, setMinConn] = useState<string>("");
   const [type, setType] = useState<HousingType | "">("");
   const [sort, setSort] = useState<"cost" | "connectivity" | "name">("cost");
 
@@ -44,16 +42,15 @@ export default function HousingPage() {
       .filter((d) =>
         (!region || d.region === region) &&
         (!maxCost || d.monthlyCost.min <= Number(maxCost)) &&
-        (!minConn || d.connectivity >= Number(minConn)) &&
         (!type || d.housing.includes(type)),
       )
       .sort((a, b) =>
         sort === "cost" ? a.monthlyCost.min - b.monthlyCost.min : sort === "connectivity" ? b.connectivity - a.connectivity : l(a.city).localeCompare(l(b.city)),
       );
-  }, [state, region, maxCost, minConn, type, sort, l]);
+  }, [state, region, maxCost, type, sort, l]);
 
-  const clear = () => { setRegion(""); setMaxCost(""); setMinConn(""); setType(""); };
-  const active = [region, maxCost, minConn, type].filter(Boolean).length;
+  const clear = () => { setRegion(""); setMaxCost(""); setType(""); };
+  const active = [region, maxCost, type].filter(Boolean).length;
 
   return (
     <div className="container pb-10">
@@ -65,10 +62,9 @@ export default function HousingPage() {
         <p className="text-sm text-muted">{hs.destinationsText}</p>
         <Notice tone="demo" title={t.common.demoData} className="mt-4">{hs.demoNotice}</Notice>
 
-        <form role="search" aria-label={t.common.filters} onSubmit={(e) => e.preventDefault()} className="mt-6 grid grid-cols-2 gap-3 border-y border-border py-4 lg:grid-cols-5">
+        <form role="search" aria-label={t.common.filters} onSubmit={(e) => e.preventDefault()} className="mt-6 grid grid-cols-2 gap-3 border-y border-border py-4 lg:grid-cols-4">
           <FilterSelect id="h-region" label={hs.filters.region} value={region} onChange={setRegion} options={regions.map((r) => ({ value: r, label: t.labels.region[r] }))} />
           <FilterSelect id="h-cost" label={hs.filters.maxCost} value={maxCost} onChange={setMaxCost} anyLabel={hs.filters.noLimit} options={costSteps.map((c) => ({ value: String(c), label: formatMoney(c, "BRL") }))} />
-          <FilterSelect id="h-conn" label={hs.filters.minConnectivity} value={minConn} onChange={setMinConn} options={connSteps.map((c) => ({ value: String(c), label: `${c}+` }))} />
           <FilterSelect id="h-type" label={hs.filters.housingType} value={type} onChange={setType} options={housingTypes.map((h) => ({ value: h, label: t.labels.housingType[h] }))} />
           <div>
             <label htmlFor="h-sort" className="mb-1 block text-xs font-medium text-muted">{t.common.sortBy}</label>
