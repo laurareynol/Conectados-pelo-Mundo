@@ -74,7 +74,10 @@ export default function DashboardPage() {
             <p className="text-muted">{d.subtitle}</p>
           </div>
         </div>
-        <LinkButton href="/planejador" variant="outline">{d.openPlanner}</LinkButton>
+        <div className="flex flex-wrap gap-2">
+          <LinkButton href="/conversas" variant="ghost">{t.nav.messages}</LinkButton>
+          <LinkButton href="/planejador" variant="outline">{d.openPlanner}</LinkButton>
+        </div>
       </div>
 
       {!profile && (

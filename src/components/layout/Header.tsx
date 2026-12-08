@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Menu, MessagesSquare } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -80,7 +80,18 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-1 justify-self-end lg:ml-0">
           {signedIn ? (
-            <div className="hidden sm:block"><UserMenu /></div>
+            <>
+              <Link
+                href="/conversas"
+                aria-label={t.nav.messages}
+                title={t.nav.messages}
+                aria-current={isActive(pathname, "/conversas") ? "page" : undefined}
+                className={cn("inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors hover:bg-surface-2", isActive(pathname, "/conversas") ? "text-primary" : "text-fg/70 hover:text-fg")}
+              >
+                <MessagesSquare className="h-5 w-5" aria-hidden /><span className="hidden xl:inline">{t.nav.messages}</span>
+              </Link>
+              <div className="hidden sm:block"><UserMenu /></div>
+            </>
           ) : (
             <div className="flex items-center gap-1">
               <LinkButton href="/entrar" variant="ghost" size="sm" className="hidden sm:inline-flex">{t.auth.signIn}</LinkButton>

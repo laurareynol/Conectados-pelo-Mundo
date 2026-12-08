@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Building2, CheckCircle2, ExternalLink, ShieldAlert } from "lucide-react";
+import { ArrowLeft, Building2, CheckCircle2, ExternalLink, Flag, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { JobCard, useSalary, VerifiedBadge } from "@/components/features/JobCard";
 import { Badge } from "@/components/ui/Badge";
@@ -96,6 +96,12 @@ export function JobDetail({ id }: { id: string }) {
                 </a>
                 <p className="mt-2 flex gap-1.5 text-xs text-muted"><ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden />{w.applyNote}</p>
                 <div className="mt-3"><SaveButton type="job" id={job.id} label={title} withText className="w-full justify-center" /></div>
+              </Section>
+              <Section className="p-5">
+                <p className="text-sm text-muted">{w.reportJobText}</p>
+                <Link href={`/seguranca?vaga=${job.id}#denuncia`} className={buttonClass("outline", "md", "mt-3 w-full")}>
+                  <Flag className="h-4 w-4" aria-hidden />{w.reportJob}
+                </Link>
               </Section>
             </aside>
           </div>

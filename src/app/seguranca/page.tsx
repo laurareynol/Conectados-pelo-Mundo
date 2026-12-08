@@ -2,7 +2,7 @@
 
 import { CheckCircle2, FileText } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Card";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
@@ -89,6 +89,16 @@ function ReportForm() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [code, setCode] = useState<string | null>(null);
+
+  // Vindo do botão "Denunciar vaga": já marca o tipo e preenche o link da vaga.
+  useEffect(() => {
+    const vaga = new URLSearchParams(window.location.search).get("vaga");
+    if (vaga && /^[\w-]+$/.test(vaga)) {
+      setType("job");
+      setLink(`${window.location.origin}/trabalho/${vaga}`);
+      setTimeout(() => document.getElementById("denuncia")?.scrollIntoView({ block: "start" }), 120);
+    }
+  }, []);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();

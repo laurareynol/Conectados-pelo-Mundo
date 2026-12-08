@@ -199,6 +199,7 @@ function BudgetCard({ d }: { d: Destination }) {
     <Section as="section" aria-labelledby="budget-t" className="p-5">
       <h2 id="budget-t" className="flex items-center gap-2 font-semibold"><Coins className="h-4 w-4 text-primary" aria-hidden />{b.title}</h2>
       <p className="mt-1 text-xs text-muted">{b.text}</p>
+      <p className="mt-2 rounded-lg bg-surface-2 p-2.5 text-xs text-muted">{b.composition}</p>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <Field label={b.income}>{(f) => <Input {...f} inputMode="numeric" placeholder="6000" value={income} onChange={(e) => setIncome(e.target.value)} />}</Field>
         <Field label={b.months}>{(f) => <Input {...f} type="number" min={1} max={12} value={months} onChange={(e) => setMonths(e.target.value)} />}</Field>

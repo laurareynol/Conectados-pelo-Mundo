@@ -12,6 +12,7 @@ import { PillarNav } from "@/components/layout/PillarNav";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
 import { Select } from "@/components/ui/Field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState, Skeleton } from "@/components/ui/States";
@@ -70,6 +71,8 @@ function CommunityInner() {
       />
 
       <Composer open={composerOpen} onClose={() => setComposerOpen(false)} />
+
+      <Notice tone="info" title={c.visibilityTitle} className="mb-8">{c.visibilityText}</Notice>
 
       {/* Tópicos: cada um tem página própria, com capa animada */}
       <section aria-labelledby="topics-title">

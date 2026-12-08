@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeCheck, Building2, Clock, Globe2, Languages } from "lucide-react";
+import { BadgeCheck, Building2, Clock, Flag, Globe2, Languages } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { SaveButton } from "@/components/ui/SaveButton";
@@ -60,6 +60,15 @@ export function JobCard({ job, compact }: { job: Job; compact?: boolean }) {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-sm">
         <span className="font-semibold">{salary(job)}</span>
         <span className="text-xs text-muted" suppressHydrationWarning>{fmt(t.work.posted, { date: formatRelative(job.postedAt) })}</span>
+      </div>
+      <div className="mt-2 flex justify-end">
+        <Link
+          href={`/seguranca?vaga=${job.id}#denuncia`}
+          className="relative z-10 inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted hover:bg-surface-2 hover:text-danger"
+          aria-label={`${t.work.reportJob}: ${title}`}
+        >
+          <Flag className="h-3.5 w-3.5" aria-hidden />{t.work.reportJob}
+        </Link>
       </div>
     </article>
   );
