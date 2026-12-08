@@ -24,17 +24,7 @@ export default function SafetyPage() {
     <div className="container pb-10">
       <PageHeader title={s.title} subtitle={s.subtitle} nana="alerta" />
 
-      <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
-        <nav aria-label={s.onThisPage} className="lg:sticky lg:top-24 lg:self-start">
-          <p className="mb-2 text-sm font-semibold">{s.onThisPage}</p>
-          <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
-            {safetySections.map((x) => <li key={x.id}><a href={`#${x.id}`} className="block rounded-lg px-3 py-1.5 text-sm hover:bg-surface-2">{l(x.title)}</a></li>)}
-            <li><a href="#transparencia" className="block rounded-lg px-3 py-1.5 text-sm hover:bg-surface-2">{s.transparencyTitle}</a></li>
-            <li><a href="#denuncia" className="block rounded-lg px-3 py-1.5 text-sm hover:bg-surface-2">{s.reportTitle}</a></li>
-            <li><a href="#documentos" className="block rounded-lg px-3 py-1.5 text-sm hover:bg-surface-2">{s.legalTitle}</a></li>
-          </ul>
-        </nav>
-
+      <div className="max-w-4xl">
         <div className="min-w-0 space-y-10">
           {safetySections.map((x) => (
             <Reveal as="section" key={x.id} id={x.id} aria-labelledby={`${x.id}-t`} className="scroll-mt-24 border-t border-border pt-6 first:border-t-0 first:pt-0">
