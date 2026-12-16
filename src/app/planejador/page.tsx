@@ -206,6 +206,8 @@ export default function PlannerPage() {
 function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boolean; onToggleOpen: () => void }) {
   const { t, l, fmt } = useI18n();
   const { toggleTask, updateTask, removeTask } = useStore();
+  // Excluir pede confirmação: a tarefa leva junto as anotações da pessoa.
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const toast = useToast();
   const p = t.planner;
   const tpl = getTemplate(task.templateId);
@@ -316,7 +318,7 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
                   </Select>
                 )}
               </Field>
-              <Button variant="ghost" size="sm" className="w-full text-danger hover:bg-danger-soft" onClick={() => removeTask(task.id)}>
+              <Button variant="ghost" size="sm" className="w-full text-danger hover:bg-danger-soft" onClick={() => setConfirmDelete(true)}>
                 <Trash2 className="h-4 w-4" aria-hidden />{p.deleteTask}
               </Button>
             </div>
@@ -325,6 +327,15 @@ function TaskItem({ task, open, onToggleOpen }: { task: PlannerTask; open: boole
         </motion.div>
       )}
       </AnimatePresence>
+      <ConfirmDialog
+        open={confirmDelete}
+        onClose={() => setConfirmDelete(false)}
+        title={p.deleteConfirmTitle}
+        text={p.deleteConfirm}
+        confirmLabel={p.deleteTask}
+        danger
+        onConfirm={() => { removeTask(task.id); toast(p.deleteToast, "info"); }}
+      />
     </motion.li>
   );
 }

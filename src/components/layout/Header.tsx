@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, MessagesSquare } from "lucide-react";
+import { Menu, MessagesSquare, Search } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -44,7 +44,7 @@ export function Header() {
   return (
     <header className={cn("sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-200", scrolled ? "border-b border-border bg-bg/95 shadow-card" : "border-b border-transparent bg-bg")}>
       {/* Três colunas: marca, navegação no centro e a entrada (ou o avatar) à direita.
-          Busca fica no atalho Ctrl K, no rodapé e no menu do celular; idioma e tema, no rodapé e nos menus. */}
+          Busca tem botão próprio (e atalho Ctrl K), no rodapé e no menu do celular; idioma e tema, no rodapé e nos menus. */}
       <div className={cn("container flex items-center gap-4 transition-[height] duration-200 lg:grid lg:grid-cols-[1fr_auto_1fr]", scrolled ? "h-14" : "h-16")}>
         <div className="justify-self-start"><Logo label={`${t.common.appName}, ${t.nav.home}`} href={signedIn ? "/painel" : "/"} /></div>
 
@@ -79,6 +79,16 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 justify-self-end lg:ml-0">
+          {/* Avaliação heurística (flexibilidade e eficiência): a busca precisa estar à vista, não só no atalho. */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label={t.nav.search}
+            title={`${t.nav.search} (Ctrl K)`}
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-fg/70 transition-colors hover:bg-surface-2 hover:text-fg lg:inline-flex"
+          >
+            <Search className="h-5 w-5" aria-hidden />
+          </button>
           {signedIn ? (
             <>
               <Link
