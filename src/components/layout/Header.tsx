@@ -79,7 +79,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 justify-self-end lg:ml-0">
-          {/* Avaliação heurística (flexibilidade e eficiência): a busca precisa estar à vista, não só no atalho. */}
+          {/* A busca fica à vista, não só no atalho. */}
           <button
             type="button"
             onClick={() => setSearchOpen(true)}

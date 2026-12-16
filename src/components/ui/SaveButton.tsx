@@ -26,7 +26,7 @@ export function SaveButton({ type, id, label, withText, className }: { type: Sav
         e.preventDefault();
         e.stopPropagation();
         toggleSaved(type, id);
-        // Visibilidade do status: diz onde o item foi parar.
+        // Diz onde o item foi parar.
         toast(saved ? t.common.removedToast : t.common.savedToast, saved ? "info" : "success");
       }}
       className={cn(
